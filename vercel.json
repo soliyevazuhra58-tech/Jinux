@@ -24,14 +24,6 @@
     {
       "source": "/packages",
       "destination": "/index.html"
-    },
-    {
-      "source": "/workbench",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/workbench/:path*",
-      "destination": "/index.html"
     }
   ]
 }
