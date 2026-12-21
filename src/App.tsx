@@ -94,7 +94,7 @@ export default function App() {
   }, []);
 
 function resolveRoute(pathname: string): { portalPage: PortalPage; view: ViewId } {
-  const path = pathname.replace(/\\/+$/, '') || '/';
+  const path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/documents' || path === '/docs') return { portalPage: 'docs', view: 'overview' };
   if (path === '/download') return { portalPage: 'download', view: 'overview' };
   if (path === '/packages') return { portalPage: 'packages', view: 'overview' };
