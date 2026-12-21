@@ -81,6 +81,9 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (window.location.pathname === '/') {
+      window.history.replaceState({}, '', '/home');
+    }
     const syncFromLocation = () => {
       const route = resolveRoute(window.location.pathname);
       setPortalPage(route.portalPage);
