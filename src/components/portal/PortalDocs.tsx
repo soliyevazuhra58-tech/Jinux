@@ -23,11 +23,7 @@ const DOC_ITEMS: DocItem[] = [
   { section: 'Security', path: 'SECURITY.md', title: 'Security Policy' },
 ];
 
-interface PortalDocsProps {
-  onOpenFile: (path: string) => void;
-}
-
-export function PortalDocs({ onOpenFile }: PortalDocsProps) {
+export function PortalDocs() {
   const [activePath, setActivePath] = useState(DOC_ITEMS[0].path);
   const [viewMode, setViewMode] = useState<'rendered' | 'raw'>('rendered');
   const [content, setContent] = useState('');
@@ -144,14 +140,15 @@ export function PortalDocs({ onOpenFile }: PortalDocsProps) {
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onOpenFile(activeItem.path)}
+              <a
+                href={`https://github.com/soliyevazuhra58-tech/Jinux/blob/main/Jinux/${activeItem.path}`}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline whitespace-nowrap"
               >
-                <span>Workbench</span>
+                <span>View source</span>
                 <ExternalLink className="h-3.5 w-3.5" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -171,7 +168,7 @@ export function PortalDocs({ onOpenFile }: PortalDocsProps) {
                   if (DOC_ITEMS.some((d) => d.path === docPath)) {
                     setActivePath(docPath);
                   } else {
-                    onOpenFile(docPath);
+                    window.open(`https://github.com/soliyevazuhra58-tech/Jinux/blob/main/Jinux/${docPath}`, '_blank', 'noopener,noreferrer');
                   }
                 }}
               />
