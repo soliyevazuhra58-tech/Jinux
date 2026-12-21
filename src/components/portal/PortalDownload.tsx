@@ -10,10 +10,6 @@ interface QemuProbe {
   blockers: string[];
 }
 
-interface PortalDownloadProps {
-  onOpenFile: (path: string) => void;
-}
-
 const BUILD_SEQUENCE = `tar -xzf Jinux-0.1.0-alpha-phase10.tar.gz && cd Jinux
 ./jbuild/jbuild doctor
 ./jbuild/jbuild init
@@ -26,7 +22,7 @@ const BUILD_SEQUENCE = `tar -xzf Jinux-0.1.0-alpha-phase10.tar.gz && cd Jinux
 sudo ./jbuild/jbuild image --arch x86_64 --execute
 ./tests/qemu-boot-test.sh --arch x86_64 --execute`;
 
-export function PortalDownload({ onOpenFile }: PortalDownloadProps) {
+export function PortalDownload() {
   const [qemu, setQemu] = useState<QemuProbe[]>([]);
   const [copied, setCopied] = useState(false);
 
@@ -81,7 +77,7 @@ export function PortalDownload({ onOpenFile }: PortalDownloadProps) {
               </p>
             </div>
             <a
-              href="/api/download"
+              href="https://github.com/soliyevazuhra58-tech/Jinux/archive/refs/heads/main.tar.gz"
               className="inline-flex items-center gap-2 bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 whitespace-nowrap shrink-0"
             >
               <Download className="h-4 w-4" />
@@ -100,14 +96,9 @@ export function PortalDownload({ onOpenFile }: PortalDownloadProps) {
             </div>
             <div>
               <div className="text-slate-500">Integrity Manifest</div>
-              <button
-                type="button"
-                onClick={() => onOpenFile('releases/jinux-0.1.0-alpha-manifest.json')}
-                className="mt-1 inline-flex items-center gap-1 font-mono font-semibold text-blue-700 hover:underline"
-              >
-                <FileCode className="h-3.5 w-3.5" />
-                <span>SHA-256 JSON</span>
-              </button>
+              <a href="https://github.com/soliyevazuhra58-tech/Jinux/tree/main/Jinux/releases" target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 font-mono font-semibold text-blue-700 hover:underline">
+                <FileCode className="h-3.5 w-3.5" /><span>Release files</span>
+              </a>
             </div>
           </div>
         </div>
