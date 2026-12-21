@@ -6,7 +6,31 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/documents",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/docs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/download",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/packages",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workbench",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/workbench/:path*",
       "destination": "/index.html"
     }
   ]
