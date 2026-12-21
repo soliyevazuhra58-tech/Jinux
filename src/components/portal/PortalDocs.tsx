@@ -38,14 +38,14 @@ export function PortalDocs({ onOpenFile }: PortalDocsProps) {
     let cancelled = false;
     setLoading(true);
     setError(null);
-    fetch(`/api/file?path=${encodeURIComponent(activePath)}`)
+    fetch(`https://raw.githubusercontent.com/soliyevazuhra58-tech/Jinux/main/Jinux/${activePath.split('/').map(encodeURIComponent).join('/')}`)
       .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Unable to load document');
-        return data;
+        const text = await res.text();
+        if (!res.ok) throw new Error(`Unable to load document (${res.status}). Check that this file exists in the Jinux repository.`);
+        return text;
       })
-      .then((data) => {
-        if (!cancelled) setContent(data.content || '');
+      .then((text) => {
+        if (!cancelled) setContent(text);
       })
       .catch((err: Error) => {
         if (!cancelled) {
