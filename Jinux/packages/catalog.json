@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "phase": 8,
+  "lfs_base": "BLFS-12.2",
+  "checksum_policy": "strict",
+  "notes": "SHA-256 digests are intentionally 'UNPINNED' until verified against upstream GPG signatures on a connected host. Never fabricate digests.",
+  "categories": [
+    "base",
+    "development",
+    "networking",
+    "server"
+  ],
+  "recipes": [
+    "packages/base/zlib.json",
+    "packages/base/openssl.json",
+    "packages/base/ca-certificates.json",
+    "packages/development/python.json",
+    "packages/development/git.json",
+    "packages/development/cmake.json",
+    "packages/development/ninja.json",
+    "packages/networking/curl.json",
+    "packages/networking/wget.json",
+    "packages/networking/bind-utils.json",
+    "packages/server/nginx.json",
+    "packages/server/tmux.json"
+  ]
+}

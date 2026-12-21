@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "bind-utils",
+  "version": "9.20.1",
+  "release": 1,
+  "category": "networking",
+  "description": "DNS diagnostic client utilities (dig, host, nslookup)",
+  "license": "MPL-2.0",
+  "maintainer": "Jinux Packaging Team",
+  "supported_arches": ["x86_64", "aarch64"],
+  "filename": "bind-9.20.1.tar.xz",
+  "url": "https://ftp.isc.org/isc/bind9/9.20.1/bind-9.20.1.tar.xz",
+  "sha256": "UNPINNED",
+  "dependencies": ["openssl>=3.3"],
+  "build_dependencies": [],
+  "conflicts": [],
+  "build_system": "configure-make",
+  "configure_flags": ["--prefix=/usr", "--sysconfdir=/etc", "--without-lmdb", "--disable-doh"]
+}

@@ -1,0 +1,28 @@
+# Jinux build artifacts & local workspace outputs
+build/work/
+build/out/
+build/logs/
+sources/
+rootfs/staging/
+releases/*.img
+releases/*.iso
+releases/*.tar.*
+releases/*.sha256
+jpm/repository/index/
+jpm/repository/packages/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local generated configs
+.jinux-env.json
+jbuild-config.json
+
+# Editor / OS metadata
+.DS_Store
+*.swp
+*.swo
+*~

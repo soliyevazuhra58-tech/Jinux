@@ -1,0 +1,6 @@
+{
+  "name": "Jinux Linux Distribution — Phase 1 Workbench",
+  "description": "Engineering foundation, repository explorer, JBuild host diagnostics, and verification console for Jinux 0.1.0 Alpha (x86_64 & ARM64 LFS distribution).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

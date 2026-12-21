@@ -1,0 +1,9 @@
+# Jinux default systemd preset (Phase 5 — minimal, secure defaults)
+enable systemd-journald.service
+enable systemd-networkd.service
+enable systemd-resolved.service
+enable systemd-timesyncd.service
+enable nftables.service
+
+# OpenSSH stays disabled until explicitly enabled by administrator
+disable sshd.service

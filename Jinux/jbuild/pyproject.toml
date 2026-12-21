@@ -1,0 +1,10 @@
+[project]
+name = "jbuild"
+version = "0.1.0a1"
+description = "Build orchestration tool for Jinux Linux Distribution (Phase 1 Foundation)"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+jbuild = "jbuild_src.cli:main"

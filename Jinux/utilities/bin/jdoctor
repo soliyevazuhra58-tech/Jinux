@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""jdoctor — System health, security hardening, and JPM readiness diagnostics."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+import common  # noqa: E402
+
+
+def _check_sshd_hardening(root: Path) -> dict[str, object]:
+    cfg = root / "etc" / "ssh" / "sshd_config"
+    if not cfg.is_file():
+        return {"name": "sshd_config", "status": "info", "detail": "Not present"}
+    text = cfg.read_text(encoding="utf-8", errors="replace")
+    no_root = "PermitRootLogin no" in text
+    no_pw = "PasswordAuthentication no" in text
+    ok = no_root and no_pw
+    return {
+        "name": "sshd_config",
+        "status": "ok" if ok else "warn",
+        "detail": "hardened (no root, key-only)" if ok else "weak settings detected",
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="jdoctor", description="Run Jinux system diagnostics")
+    parser.add_argument("--full", action="store_true", help="Include full security & toolchain checks")
+    parser.add_argument("--root", default="/", help="Target root filesystem to inspect")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    summary = common.base_system_summary()
+    sh_target = os.path.realpath("/bin/sh") if os.path.exists("/bin/sh") else "missing"
+
+    checks: list[dict[str, object]] = [
+        {
+            "name": "privilege",
+            "status": "ok" if summary["euid"] != 0 else "warn",
+            "detail": f"euid={summary['euid']}" + (" (non-root)" if summary["euid"] != 0 else " (running as root)"),
+        },
+        {
+            "name": "disk_space",
+            "status": "ok" if summary["disk_root"]["free_gib"] >= 10 else "warn",
+            "detail": f"{summary['disk_root']['free_gib']} GiB free",
+        },
+        {
+            "name": "bin_sh",
+            "status": "ok" if sh_target.endswith("/bash") else "warn",
+            "detail": f"/bin/sh -> {sh_target}",
+        },
+    ]
+
+    if args.full:
+        for cmd in ("systemctl", "journalctl", "ip", "nft", "openssl", "python3"):
+            found = shutil.which(cmd)
+            checks.append({
+                "name": f"tool:{cmd}",
+                "status": "ok" if found else "warn",
+                "detail": found or "not installed",
+            })
+        checks.append(_check_sshd_hardening(root))
+        nft_cfg = root / "etc" / "nftables.conf"
+        checks.append({
+            "name": "nftables_config",
+            "status": "ok" if nft_cfg.is_file() else "info",
+            "detail": str(nft_cfg) if nft_cfg.is_file() else "Not present",
+        })
+        keys_dir = root / "etc" / "jpm" / "keys"
+        pub_count = len(list(keys_dir.glob("*.pub"))) if keys_dir.is_dir() else 0
+        checks.append({
+            "name": "jpm_trusted_keys",
+            "status": "ok" if pub_count > 0 else "info",
+            "detail": f"{pub_count} public key(s) in {keys_dir}",
+        })
+
+    warnings = sum(1 for c in checks if c["status"] == "warn")
+    payload = {
+        "mode": "full" if args.full else "quick",
+        "root": str(root),
+        "warnings": warnings,
+        "checks": checks,
+    }
+    lines = [
+        f"Jinux Doctor ({payload['mode']}) — {len(checks)} check(s), {warnings} warning(s)",
+        *[f"  [{str(c['status']).upper():<4}] {c['name']:<20} {c['detail']}" for c in checks],
+    ]
+    common.emit(payload, args.json, "\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

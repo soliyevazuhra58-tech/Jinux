@@ -1,0 +1,31 @@
+# Jinux Hardened OpenSSH Daemon Configuration (Phase 5 baseline)
+# Note: sshd is disabled by default; enable explicitly after provisioning SSH keys.
+
+Port 22
+Protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Authentication hardening (no root login, no password login by default)
+PermitRootLogin no
+PasswordAuthentication no
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+MaxAuthTries 3
+MaxSessions 4
+LoginGraceTime 30
+
+# Reduce attack surface
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+PermitTunnel no
+PrintMotd yes
+UsePAM no
+
+# Keepalive timeouts
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+Subsystem sftp /usr/libexec/sftp-server

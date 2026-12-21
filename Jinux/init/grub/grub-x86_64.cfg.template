@@ -1,0 +1,17 @@
+# GRUB 2 UEFI Configuration Template — Jinux x86_64 (0.1.0-alpha)
+set default=0
+set timeout=5
+
+insmod part_gpt
+insmod ext2
+insmod fat
+
+menuentry "Jinux 0.1.0-alpha (x86_64)" {
+    search --no-floppy --label --set=root JINUX_ROOT
+    linux /boot/vmlinuz-6.10.5-jinux-x86_64 root=LABEL=JINUX_ROOT ro quiet loglevel=3
+}
+
+menuentry "Jinux 0.1.0-alpha (x86_64, Serial Console)" {
+    search --no-floppy --label --set=root JINUX_ROOT
+    linux /boot/vmlinuz-6.10.5-jinux-x86_64 root=LABEL=JINUX_ROOT ro console=tty0 console=ttyS0,115200n8
+}

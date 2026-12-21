@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""jlogs — Safe systemd journal log viewer wrapper around journalctl."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+import common  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="jlogs", description="Inspect Jinux system and boot logs")
+    parser.add_argument("--boot", action="store_true", help="Show logs from the current boot")
+    parser.add_argument("--unit", help="Filter by systemd unit name")
+    parser.add_argument("--lines", type=int, default=50, help="Number of trailing log lines (1-2000)")
+    parser.add_argument("--priority", choices=("emerg", "alert", "crit", "err", "warning", "notice", "info", "debug"))
+    parser.add_argument("--since", help="Show entries since timestamp (e.g. '1 hour ago')")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = parser.parse_args(argv)
+
+    if args.lines < 1 or args.lines > 2000:
+        print("[jlogs] Error: --lines must be between 1 and 2000.", file=sys.stderr)
+        return 2
+
+    cmd_args = ["--no-pager", "-n", str(args.lines)]
+    if args.boot:
+        cmd_args.append("-b")
+    if args.unit:
+        try:
+            cmd_args.extend(["-u", common.validate_unit_name(args.unit)])
+        except ValueError as exc:
+            print(f"[jlogs] Error: {exc}", file=sys.stderr)
+            return 2
+    if args.priority:
+        cmd_args.extend(["-p", args.priority])
+    if args.since:
+        cmd_args.extend(["--since", args.since])
+
+    res = common.run_tool("journalctl", cmd_args)
+    payload = {
+        "journalctl_available": res["available"],
+        "args": cmd_args,
+        "exit_code": res["exit_code"],
+        "stdout": res["stdout"].strip(),
+        "stderr": res["stderr"].strip(),
+    }
+    text = (
+        res["stdout"].rstrip() or res["stderr"].rstrip()
+        if res["available"]
+        else f"[jlogs] {res['stderr']}"
+    )
+    common.emit(payload, args.json, text)
+    return 0 if res["exit_code"] == 0 else (2 if not res["available"] else res["exit_code"])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

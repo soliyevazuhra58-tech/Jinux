@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""jupdate — Safe system update orchestration wrapper around JPM."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+import common  # noqa: E402
+
+
+def _jpm_bin() -> Path:
+    return Path(__file__).resolve().parents[2] / "jpm" / "jpm"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="jupdate", description="Coordinate Jinux updates via JPM")
+    parser.add_argument("target", choices=("system", "check", "history", "clean", "repo"), help="Update action")
+    parser.add_argument("--root", default="/", help="Target root filesystem for JPM")
+    parser.add_argument("--arch", default="x86_64", choices=("x86_64", "aarch64"))
+    parser.add_argument("--repo-dir", help="Local signed JPM repository directory (for repo/system)")
+    parser.add_argument("--dry-run", action="store_true", help="Show actions without invoking mutations")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = parser.parse_args(argv)
+
+    jpm = _jpm_bin()
+    if not jpm.is_file():
+        print(f"[jupdate] Error: JPM binary not found at {jpm}", file=sys.stderr)
+        return 2
+
+    base = [str(jpm), "--root", args.root, "--arch", args.arch, "--json"]
+    if args.target == "repo":
+        if not args.repo_dir:
+            print("[jupdate] Error: --repo-dir is required for 'jupdate repo'.", file=sys.stderr)
+            return 2
+        cmd = [*base, "update", args.repo_dir]
+    elif args.target == "system":
+        cmd = [*base, "upgrade"]
+    elif args.target == "check":
+        cmd = [*base, "status"]
+    elif args.target == "history":
+        cmd = [*base, "history"]
+    else:
+        cmd = [*base, "clean"]
+
+    if args.dry_run:
+        payload = {"mode": "dry-run", "target": args.target, "would_run": cmd}
+        common.emit(payload, args.json, f"[jupdate --dry-run] Would run: {' '.join(cmd)}")
+        return 0
+
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        print(proc.stderr.strip() or f"[jupdate] JPM exited {proc.returncode}", file=sys.stderr)
+        return proc.returncode
+    try:
+        parsed = json.loads(proc.stdout)
+    except json.JSONDecodeError:
+        parsed = {"output": proc.stdout.strip()}
+    common.emit(parsed, args.json, json.dumps(parsed, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

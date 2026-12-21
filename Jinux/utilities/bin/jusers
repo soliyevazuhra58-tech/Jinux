@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""jusers — Safe user and group inspection/management wrapper (zero hardcoded passwords)."""
+
+from __future__ import annotations
+
+import argparse
+import stat
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+import common  # noqa: E402
+
+
+def _parse_passwd(path: Path) -> list[dict[str, object]]:
+    users: list[dict[str, object]] = []
+    if not path.is_file():
+        return users
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(":")
+        if len(parts) < 7:
+            continue
+        users.append({
+            "username": parts[0],
+            "uid": int(parts[2]) if parts[2].isdigit() else -1,
+            "gid": int(parts[3]) if parts[3].isdigit() else -1,
+            "home": parts[5],
+            "shell": parts[6],
+        })
+    return users
+
+
+def _parse_groups(path: Path) -> list[dict[str, object]]:
+    groups: list[dict[str, object]] = []
+    if not path.is_file():
+        return groups
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(":")
+        if len(parts) < 4:
+            continue
+        groups.append({
+            "group": parts[0],
+            "gid": int(parts[2]) if parts[2].isdigit() else -1,
+            "members": [m for m in parts[3].split(",") if m],
+        })
+    return groups
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="jusers", description="Inspect and safely manage Jinux users/groups")
+    parser.add_argument("action", choices=("list", "groups", "audit", "add", "lock", "unlock"))
+    parser.add_argument("username", nargs="?", help="Username for add/lock/unlock")
+    parser.add_argument("--root", default="/", help="Target root filesystem (default: /)")
+    parser.add_argument("--shell", default="/bin/bash", help="Login shell for 'add'")
+    parser.add_argument("--dry-run", action="store_true", help="Show command without executing")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    if args.action == "list":
+        users = _parse_passwd(root / "etc" / "passwd")
+        text = "\n".join(f"{u['username']:<16} uid={u['uid']:<6} gid={u['gid']:<6} {u['shell']}" for u in users)
+        common.emit({"root": str(root), "users": users}, args.json, text or "(no entries)")
+        return 0
+
+    if args.action == "groups":
+        groups = _parse_groups(root / "etc" / "group")
+        text = "\n".join(
+            f"{g['group']:<16} gid={g['gid']:<6} members={','.join(g['members']) or '-'}" for g in groups
+        )
+        common.emit({"root": str(root), "groups": groups}, args.json, text or "(no entries)")
+        return 0
+
+    if args.action == "audit":
+        users = _parse_passwd(root / "etc" / "passwd")
+        uid0 = [u["username"] for u in users if u["uid"] == 0]
+        shadow = root / "etc" / "shadow"
+        shadow_mode = f"0{stat.S_IMODE(shadow.stat().st_mode):03o}" if shadow.is_file() else "absent"
+        payload = {
+            "root": str(root),
+            "uid_zero_accounts": uid0,
+            "shadow_mode": shadow_mode,
+            "human_accounts": [u["username"] for u in users if isinstance(u["uid"], int) and 1000 <= u["uid"] < 65534],
+            "note": "No password hashes are read or printed by jusers.",
+        }
+        text = "\n".join([
+            f"Jinux User Audit — root={root}",
+            f"  UID 0 accounts : {', '.join(uid0) or 'none'}",
+            f"  /etc/shadow    : {shadow_mode}",
+            f"  Human accounts : {', '.join(payload['human_accounts']) or 'none'}",
+        ])
+        common.emit(payload, args.json, text)
+        return 0
+
+    if not args.username:
+        print(f"[jusers] Error: username is required for '{args.action}'.", file=sys.stderr)
+        return 2
+    try:
+        user = common.validate_username(args.username)
+    except ValueError as exc:
+        print(f"[jusers] Error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.action == "add":
+        cmd = ["useradd", "-m", "-s", args.shell, user]
+    elif args.action == "lock":
+        cmd = ["usermod", "-L", user]
+    else:
+        cmd = ["usermod", "-U", user]
+
+    if args.dry_run or not common.is_jinux_target(root):
+        payload = {
+            "mode": "dry-run",
+            "would_run": cmd,
+            "note": "Mutations require running on a Jinux target (ID=jinux) without --dry-run.",
+        }
+        common.emit(payload, args.json, f"[jusers dry-run] Would run: {' '.join(cmd)}")
+        return 0
+
+    res = common.run_tool(cmd[0], cmd[1:])
+    common.emit(res, args.json, res["stdout"].strip() or res["stderr"].strip())
+    return 0 if res["exit_code"] == 0 else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "ninja",
+  "version": "1.12.1",
+  "release": 1,
+  "category": "development",
+  "description": "Small fast build runner used by systemd and Meson/CMake builds",
+  "license": "Apache-2.0",
+  "maintainer": "Jinux Packaging Team",
+  "supported_arches": ["x86_64", "aarch64"],
+  "filename": "ninja-1.12.1.tar.gz",
+  "url": "https://github.com/ninja-build/ninja/archive/v1.12.1/ninja-1.12.1.tar.gz",
+  "sha256": "UNPINNED",
+  "dependencies": ["python>=3.12"],
+  "build_dependencies": [],
+  "conflicts": [],
+  "build_system": "python-bootstrap",
+  "configure_flags": ["--bootstrap"]
+}

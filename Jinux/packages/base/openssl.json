@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "openssl",
+  "version": "3.3.1",
+  "release": 1,
+  "category": "base",
+  "description": "TLS/SSL and cryptography toolkit powering JPM Ed25519 verification and OpenSSH",
+  "license": "Apache-2.0",
+  "maintainer": "Jinux Packaging Team",
+  "supported_arches": ["x86_64", "aarch64"],
+  "filename": "openssl-3.3.1.tar.gz",
+  "url": "https://github.com/openssl/openssl/releases/download/openssl-3.3.1/openssl-3.3.1.tar.gz",
+  "sha256": "UNPINNED",
+  "dependencies": ["zlib>=1.3"],
+  "build_dependencies": [],
+  "conflicts": [],
+  "build_system": "openssl-config",
+  "configure_flags": ["--prefix=/usr", "--openssldir=/etc/ssl", "--libdir=lib", "shared", "zlib-dynamic"]
+}

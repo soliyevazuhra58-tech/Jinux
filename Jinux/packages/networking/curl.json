@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "curl",
+  "version": "8.9.1",
+  "release": 1,
+  "category": "networking",
+  "description": "Command-line HTTP/HTTPS transfer utility and libcurl library",
+  "license": "curl",
+  "maintainer": "Jinux Packaging Team",
+  "supported_arches": ["x86_64", "aarch64"],
+  "filename": "curl-8.9.1.tar.xz",
+  "url": "https://curl.se/download/curl-8.9.1.tar.xz",
+  "sha256": "UNPINNED",
+  "dependencies": ["openssl>=3.3", "zlib>=1.3", "ca-certificates>=20240203"],
+  "build_dependencies": [],
+  "conflicts": [],
+  "build_system": "configure-make",
+  "configure_flags": ["--prefix=/usr", "--disable-static", "--with-openssl", "--with-ca-path=/etc/ssl/certs"]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "ca-certificates",
+  "version": "20240203",
+  "release": 1,
+  "category": "base",
+  "description": "Mozilla root CA certificate bundle for TLS verification",
+  "license": "MPL-2.0",
+  "maintainer": "Jinux Packaging Team",
+  "supported_arches": ["noarch"],
+  "filename": "ca-certificates-20240203.tar.xz",
+  "url": "https://www.linuxfromscratch.org/blfs/view/12.2/postlfs/make-ca.html",
+  "sha256": "UNPINNED",
+  "dependencies": ["openssl>=3.3"],
+  "build_dependencies": [],
+  "conflicts": [],
+  "build_system": "data-bundle",
+  "configure_flags": []
+}

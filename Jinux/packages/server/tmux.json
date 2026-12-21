@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "tmux",
+  "version": "3.4",
+  "release": 1,
+  "category": "server",
+  "description": "Terminal multiplexer for CLI administration and remote sessions",
+  "license": "ISC",
+  "maintainer": "Jinux Packaging Team",
+  "supported_arches": ["x86_64", "aarch64"],
+  "filename": "tmux-3.4.tar.gz",
+  "url": "https://github.com/tmux/tmux/releases/download/3.4/tmux-3.4.tar.gz",
+  "sha256": "UNPINNED",
+  "dependencies": [],
+  "build_dependencies": [],
+  "conflicts": [],
+  "build_system": "configure-make",
+  "configure_flags": ["--prefix=/usr"]
+}

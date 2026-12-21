@@ -1,0 +1,1068 @@
+{
+  "name": "Jinux Linux Distribution",
+  "version": "0.1.0-alpha",
+  "phase": 10,
+  "status": "alpha-source-infrastructure",
+  "file_count": 174,
+  "executable_count": 71,
+  "artifacts": [
+    {
+      "arch": "x86_64",
+      "path": "releases/x86_64/jinux-0.1.0-alpha-x86_64.img",
+      "present": false,
+      "reason": "Requires off-host LFS compilation (Phases 2-5), pinned SHA-256 digests, disk tools, and loop-mount privileges"
+    },
+    {
+      "arch": "aarch64",
+      "path": "releases/aarch64/jinux-0.1.0-alpha-aarch64.img",
+      "present": false,
+      "reason": "Requires off-host LFS compilation (Phases 2-5), pinned SHA-256 digests, disk tools, and loop-mount privileges"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 400,
+      "executable": false,
+      "sha256": "81893de82fe2b2f49acfda25292aadafeee277a4b1d4e5f8202bf132281c0288"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "size": 1541,
+      "executable": false,
+      "sha256": "896d240891ed2579d754177cd8eaddfc9084cb6245fc04f546c96d56af2a3fc5"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1444,
+      "executable": false,
+      "sha256": "88bb7e3476a41e767ac9de9ca343a1370a20ce06b0cc728a772c24bc90ee8b3f"
+    },
+    {
+      "path": "README.md",
+      "size": 6033,
+      "executable": false,
+      "sha256": "a330394ebb1f96d92a8281e354b4126cdd070260df2a112017b54e1e355e04b8"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1799,
+      "executable": false,
+      "sha256": "44bc6f9b1c4c06149f2cd9fba71f781218d6981a37014f2eee1b69c71aa1bd80"
+    },
+    {
+      "path": "VERSION",
+      "size": 12,
+      "executable": false,
+      "sha256": "60ed669ba94172c5f8a7e60859a7ebba4157ddf66ae713b7ea60d3dd258479c2"
+    },
+    {
+      "path": "build/aarch64/arch.conf",
+      "size": 535,
+      "executable": false,
+      "sha256": "69477102ba56392ad63c4d34153b1c6b473a93504aee13deda3d91f6d030c827"
+    },
+    {
+      "path": "build/aarch64/base-system.sh",
+      "size": 439,
+      "executable": true,
+      "sha256": "5576b686273edcc6124d521c3661121649c151efe17aa24b5124c59025520695"
+    },
+    {
+      "path": "build/aarch64/image.sh",
+      "size": 245,
+      "executable": true,
+      "sha256": "63a163ac509d0196917ea66223dc15540048ed892d2cbea8e11ccea3bf5472c2"
+    },
+    {
+      "path": "build/aarch64/system-init.sh",
+      "size": 462,
+      "executable": true,
+      "sha256": "1302ea11bed9f1437addf372152daf3248b4507ded6702565cbce09af1eea475"
+    },
+    {
+      "path": "build/aarch64/temp-system.sh",
+      "size": 606,
+      "executable": true,
+      "sha256": "8c932a2cab8ee2f1b621c5170866d4f3073c18631a17ca8546ad6dd615841f66"
+    },
+    {
+      "path": "build/aarch64/toolchain.sh",
+      "size": 425,
+      "executable": true,
+      "sha256": "9625e18b17316e92e64f17225fbde1a8569e73c261bc2e7d689a57bd91a5c09d"
+    },
+    {
+      "path": "build/common/base-system-sources.json",
+      "size": 4479,
+      "executable": false,
+      "sha256": "ef3bd97bd4f9cc773f7f9954ceecf371d671cc5ab46f249c96df21be40f201f1"
+    },
+    {
+      "path": "build/common/build.conf",
+      "size": 721,
+      "executable": false,
+      "sha256": "25168062645eaacdfb71b6e63e830e0e6c12bd461c271dba8907919a3cae8a10"
+    },
+    {
+      "path": "build/common/env-setup.sh",
+      "size": 1704,
+      "executable": true,
+      "sha256": "343a495efe61df2442bdede150c3794e558ef847c6b1e0fd19d13d6b80be89e0"
+    },
+    {
+      "path": "build/common/system-init-sources.json",
+      "size": 1991,
+      "executable": false,
+      "sha256": "9ced8611a3e0861c90a3f60e840687b18f227477bfeb2cecec1544215f7bd774"
+    },
+    {
+      "path": "build/common/temp-system-sources.json",
+      "size": 6503,
+      "executable": false,
+      "sha256": "a0ab2beb4e84acf247917182022657d13bce8988094ab07da202cc1378e8b415"
+    },
+    {
+      "path": "build/common/toolchain-sources.json",
+      "size": 2564,
+      "executable": false,
+      "sha256": "c38c20c6ddd9ae4b2fc0b7ee78e1b6e3e964b418ff590a84846fbb95eaa9346a"
+    },
+    {
+      "path": "build/common/versions.conf",
+      "size": 3333,
+      "executable": false,
+      "sha256": "bb64c65a815012c543553c778389d198de316d5dcc91efa1323bc0a94ac8fb42"
+    },
+    {
+      "path": "build/common/base-system/01-fhs-layout.sh",
+      "size": 2945,
+      "executable": true,
+      "sha256": "4fa21812a27acb56cea6d57bfa8a3eb99833048c35493d09e2d5ef69b1d209ed"
+    },
+    {
+      "path": "build/common/base-system/02-prepare-chroot.sh",
+      "size": 1652,
+      "executable": true,
+      "sha256": "f8766cd6ab6b014930266e44f8284ff050fd42141365c76cb02c10862d1dcb8f"
+    },
+    {
+      "path": "build/common/base-system/02b-teardown-chroot.sh",
+      "size": 1009,
+      "executable": true,
+      "sha256": "e4b099c8bdc0553435fed211a52c2d6eedae9bec1fe5e517b3758d41c233af0f"
+    },
+    {
+      "path": "build/common/base-system/03-kernel.sh",
+      "size": 2287,
+      "executable": true,
+      "sha256": "38538897c62e203d9f9970f9545e087c7063a2158fc6a102b166814c5460da65"
+    },
+    {
+      "path": "build/common/base-system/04-core-glibc-toolchain.sh",
+      "size": 2960,
+      "executable": true,
+      "sha256": "71aaa5c52ba575e7196f45675f508ecf011cfaad9c4c6dd1376cdd9cc44e6819"
+    },
+    {
+      "path": "build/common/base-system/05-core-userland.sh",
+      "size": 2645,
+      "executable": true,
+      "sha256": "a6a6055b86edccb934e402ad8245639fbe0e38d5ac7ac3f0312561636cb3cfb4"
+    },
+    {
+      "path": "build/common/base-system/06-base-verify.sh",
+      "size": 1252,
+      "executable": true,
+      "sha256": "ff42f4bda9d6659a10849491ea5ea75bef066c2fd54cbdc4429b33317f0eace7"
+    },
+    {
+      "path": "build/common/base-system/lib.sh",
+      "size": 2992,
+      "executable": true,
+      "sha256": "545165cead73bde78dcdc54d2d69c14373538a7b6024fd46644e845840693d6e"
+    },
+    {
+      "path": "build/common/image/make-uefi-image.sh",
+      "size": 3661,
+      "executable": true,
+      "sha256": "90a3bf5f49939761d253ccdd54452eb64d660d5551b522d867d259def751ac0a"
+    },
+    {
+      "path": "build/common/system-init/01-systemd.sh",
+      "size": 2279,
+      "executable": true,
+      "sha256": "f66790e0338d9f2aa25351e93a66a83a4a3636df690ef673b1c3a4ae4dfd7e02"
+    },
+    {
+      "path": "build/common/system-init/02-networking.sh",
+      "size": 2418,
+      "executable": true,
+      "sha256": "b95d93231e9ad9d4794f031d5fed1afc6121dd05a4d0039f559742e80d82cfda"
+    },
+    {
+      "path": "build/common/system-init/03-users-security.sh",
+      "size": 2147,
+      "executable": true,
+      "sha256": "f797722b04c3fc625554f868df921f5ed7587c1bdddbed16404e46ab82a8dd53"
+    },
+    {
+      "path": "build/common/system-init/04-openssh.sh",
+      "size": 2059,
+      "executable": true,
+      "sha256": "1492de476b4e87571aa61d790b83fd6df21735e60eff9dc22f1dfa9ea1d2249c"
+    },
+    {
+      "path": "build/common/system-init/05-bootloader-grub.sh",
+      "size": 1832,
+      "executable": true,
+      "sha256": "1df797aa71a62b0ed52c8655d13c2f80cb790e17623fd39fca8a41edce49a84a"
+    },
+    {
+      "path": "build/common/system-init/06-system-verify.sh",
+      "size": 2195,
+      "executable": true,
+      "sha256": "8e9ea767876ec8a879aeabc9e5ba715137a2b779ef3720621712195dd1ab2da5"
+    },
+    {
+      "path": "build/common/system-init/lib.sh",
+      "size": 2678,
+      "executable": true,
+      "sha256": "e63b694fa557e37cc83ec766ebc7c13b617979068d1aa4b923d715cc450f4ec0"
+    },
+    {
+      "path": "build/common/temp-system/01-m4.sh",
+      "size": 684,
+      "executable": true,
+      "sha256": "3172e0846308e2a173d971b34b0d67de45c21dc789cdb637fa089c8b9bee4429"
+    },
+    {
+      "path": "build/common/temp-system/02-ncurses.sh",
+      "size": 1246,
+      "executable": true,
+      "sha256": "ed78f46b07e2a7ba6ab6bf753b29c994c4ecde2be11d7fcde7c6be88abb1a84e"
+    },
+    {
+      "path": "build/common/temp-system/03-bash.sh",
+      "size": 809,
+      "executable": true,
+      "sha256": "6cf7499af676dd402b118c6d9557d3693be39106edbc0528b8c0690fa0c70958"
+    },
+    {
+      "path": "build/common/temp-system/04-coreutils.sh",
+      "size": 1107,
+      "executable": true,
+      "sha256": "4670fd0741233bd446bba261f45395bfda668bc922ac7c126057d1e739d15882"
+    },
+    {
+      "path": "build/common/temp-system/05-diffutils.sh",
+      "size": 689,
+      "executable": true,
+      "sha256": "aa9e12bca08dce1397a3d235e07d5b4cd3579a88daa7bf1f74889be25c225abd"
+    },
+    {
+      "path": "build/common/temp-system/06-file.sh",
+      "size": 946,
+      "executable": true,
+      "sha256": "a45348576bb03636027633a07e5f2e98f4a0977be52c61d120876b16aa0bc137"
+    },
+    {
+      "path": "build/common/temp-system/07-findutils.sh",
+      "size": 737,
+      "executable": true,
+      "sha256": "37e0ee942fd2ee466d1198285054ecfceafb73228a53aa6cc4e299ccf72fd735"
+    },
+    {
+      "path": "build/common/temp-system/08-gawk.sh",
+      "size": 696,
+      "executable": true,
+      "sha256": "974d9c1b40e3fa9e95536b93c7404a3546595fc2e0f615887c428cd3de482af8"
+    },
+    {
+      "path": "build/common/temp-system/09-grep.sh",
+      "size": 665,
+      "executable": true,
+      "sha256": "40c04570223527189825d5b9e905a9fae172fdcb98fa35cc43e5a1bcd9e7ca6b"
+    },
+    {
+      "path": "build/common/temp-system/10-gzip.sh",
+      "size": 627,
+      "executable": true,
+      "sha256": "fbee25b3be148a30be5fe8756fb6d9b0295d06321330f134208fc183062ae119"
+    },
+    {
+      "path": "build/common/temp-system/11-make.sh",
+      "size": 697,
+      "executable": true,
+      "sha256": "0f54cae1517278271d8442b8cd0061f42173d87755bd6509195ee4f4f2c490f7"
+    },
+    {
+      "path": "build/common/temp-system/12-patch.sh",
+      "size": 668,
+      "executable": true,
+      "sha256": "c1697cdfdf4351c5ea184ebfd348c2ca28436127bc8a80647ea027d75e2f7889"
+    },
+    {
+      "path": "build/common/temp-system/13-sed.sh",
+      "size": 660,
+      "executable": true,
+      "sha256": "a1fd7c24a5f24012d00b1a416da615ed206819c6907e38a8398e47f35db730e3"
+    },
+    {
+      "path": "build/common/temp-system/14-tar.sh",
+      "size": 658,
+      "executable": true,
+      "sha256": "ee5bc3f3985073cad03918bcd1d03e7bf8716514b3c116a16fe0b8de152e5239"
+    },
+    {
+      "path": "build/common/temp-system/15-xz.sh",
+      "size": 790,
+      "executable": true,
+      "sha256": "3c509c414d81968d16f47fc0d6e9a4e5f982a74e5b9486fbbccc05ab660185e7"
+    },
+    {
+      "path": "build/common/temp-system/16-binutils-pass2.sh",
+      "size": 1214,
+      "executable": true,
+      "sha256": "cee5e6b52433123b39d0e2918b558265f9a24c3564d86daa9d343a8db6d460dc"
+    },
+    {
+      "path": "build/common/temp-system/17-gcc-pass2.sh",
+      "size": 1819,
+      "executable": true,
+      "sha256": "ef9af81c79aec3aa1f38c3d719d7960915e9af1c0044ebad2e344b7c54c018f1"
+    },
+    {
+      "path": "build/common/temp-system/lib.sh",
+      "size": 2492,
+      "executable": true,
+      "sha256": "bb3c961d792e00d6ca7cde54c7d48a7fd10b2fdef4f0c34f6d7a4384330b08d4"
+    },
+    {
+      "path": "build/common/toolchain/01-binutils-pass1.sh",
+      "size": 1235,
+      "executable": true,
+      "sha256": "257681df9fe39077640cbf039129d58eeb9eb482a3c552415c3cb1b9367c9468"
+    },
+    {
+      "path": "build/common/toolchain/02-gcc-pass1.sh",
+      "size": 2260,
+      "executable": true,
+      "sha256": "86c700fe9ddd4596b509427c5d0dc0e3c7b9ae236090389b95f6f9f86349ec87"
+    },
+    {
+      "path": "build/common/toolchain/03-linux-headers.sh",
+      "size": 938,
+      "executable": true,
+      "sha256": "df5438ff95ea95916f45f0cab9a653d198edebc0dd1d3aa32d1087ea18673665"
+    },
+    {
+      "path": "build/common/toolchain/04-glibc.sh",
+      "size": 2164,
+      "executable": true,
+      "sha256": "365fb7b4944e885f365a3fb06a8a8dbc723eb2cd3ffcdbbe3f28a6949b6a9223"
+    },
+    {
+      "path": "build/common/toolchain/05-libstdc++.sh",
+      "size": 1306,
+      "executable": true,
+      "sha256": "2217e421086433ffe24250ed719004dd9f5965c2ddfc51715a02585f2cc3f006"
+    },
+    {
+      "path": "build/common/toolchain/lib.sh",
+      "size": 3191,
+      "executable": true,
+      "sha256": "862c4f7d1ca6bf62292743e1e7ce0bf241ec190c8fa6bca5459260ced6ed69ff"
+    },
+    {
+      "path": "build/x86_64/arch.conf",
+      "size": 532,
+      "executable": false,
+      "sha256": "6f6e9de29669ab4c61074acd595ed07d3b11035270cb79203131ea2d3cec74a5"
+    },
+    {
+      "path": "build/x86_64/base-system.sh",
+      "size": 425,
+      "executable": true,
+      "sha256": "ab8f5f4cc413413a75dc3159b0f556b2b2b0a3a901c3dc7819ab8a20f9572cca"
+    },
+    {
+      "path": "build/x86_64/image.sh",
+      "size": 243,
+      "executable": true,
+      "sha256": "52917b6a0dc0cbd475d7aa2609d393d635494aaf83d4cf6866cd729031e3c048"
+    },
+    {
+      "path": "build/x86_64/system-init.sh",
+      "size": 455,
+      "executable": true,
+      "sha256": "d529206899deccf7755a1b5e2ec1cccfc8925ff70811ce9114fe13add60b77e0"
+    },
+    {
+      "path": "build/x86_64/temp-system.sh",
+      "size": 596,
+      "executable": true,
+      "sha256": "68e363b4d12595807bad4268f012424a84a313ec6bd528bfee5f1309d34ed6dd"
+    },
+    {
+      "path": "build/x86_64/toolchain.sh",
+      "size": 423,
+      "executable": true,
+      "sha256": "ea47cbe420517198d2c508df76e690d9d9282ce7f77437b3cd5ec1dfecf65d41"
+    },
+    {
+      "path": "configs/kernel/aarch64.config.template",
+      "size": 1497,
+      "executable": false,
+      "sha256": "7c3790cb6af87f25196ece2c7f701a4048fe317f390685ad0f57a854183de74f"
+    },
+    {
+      "path": "configs/kernel/x86_64.config.template",
+      "size": 1304,
+      "executable": false,
+      "sha256": "1db1b892220537d99400d8cc75d58d2b4fc0b9f45ee1551f7193ed4a2747a384"
+    },
+    {
+      "path": "configs/networking/10-ethernet.network",
+      "size": 187,
+      "executable": false,
+      "sha256": "7578fd3dae7ee5834400b4544195585a1efc9a1a8b9b292fbbdd50b989034f6e"
+    },
+    {
+      "path": "configs/networking/nftables.conf",
+      "size": 1176,
+      "executable": false,
+      "sha256": "24649aef7360a13310d9a78277f59cf7d84d2f777a8074e9df2ee6c4aab3d04d"
+    },
+    {
+      "path": "configs/systemd/journald.conf",
+      "size": 186,
+      "executable": false,
+      "sha256": "121effd5cecb47fe14b0651433d185aa8e0942da7727654872b35effd60e15bf"
+    },
+    {
+      "path": "configs/systemd/resolved.conf",
+      "size": 176,
+      "executable": false,
+      "sha256": "5172fa960eaba335e13852f3edae4987be89e09b9321a788f957abe347f36d6e"
+    },
+    {
+      "path": "docs/architecture/multi-arch.md",
+      "size": 1872,
+      "executable": false,
+      "sha256": "fa995e5f8711dce8fb0eed193717f296b41489710325b42c3ac15a6c597ba431"
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "size": 3054,
+      "executable": false,
+      "sha256": "04cb7636553117c042a4cc0ec3a04c2deaae35ce7d36de77f06ced6bfbabc62e"
+    },
+    {
+      "path": "docs/development/phase10-testing-release.md",
+      "size": 2352,
+      "executable": false,
+      "sha256": "54ae3653566ce6da9e93e7340c8f80fde4f4d7501037f98676223861cf5c118d"
+    },
+    {
+      "path": "docs/development/phase2-cross-toolchain.md",
+      "size": 3191,
+      "executable": false,
+      "sha256": "625ca598d46aae2e6fdb4acf9ad1f1381242669b227275e95ad6581cc1f64680"
+    },
+    {
+      "path": "docs/development/phase3-temp-system.md",
+      "size": 3075,
+      "executable": false,
+      "sha256": "c1443363fd7ece03d35ee9e2367a113e0039fab73ce17596cb35bd05fc861a17"
+    },
+    {
+      "path": "docs/development/phase4-base-system.md",
+      "size": 2810,
+      "executable": false,
+      "sha256": "dd30e4e16b84155140e284bcd29257091b3ac283dbb864e05e5072fab020e15c"
+    },
+    {
+      "path": "docs/development/phase5-system-init.md",
+      "size": 4060,
+      "executable": false,
+      "sha256": "32d0d1b2f89c1a2f7224fa2b488fc1b0f3376a80269a210d4f9c14b669f96c74"
+    },
+    {
+      "path": "docs/development/phase6-jpm.md",
+      "size": 3261,
+      "executable": false,
+      "sha256": "48cd5e9a69ad5428820c3aa329d5aec4551540397eb8b00d1513d9b93399a6da"
+    },
+    {
+      "path": "docs/development/phase7-utilities.md",
+      "size": 1341,
+      "executable": false,
+      "sha256": "e2effb046ca6173b46b2fd776298feb437ab7bcaadf3fcabbbce58daf2fdfee0"
+    },
+    {
+      "path": "docs/development/phase8-ecosystem.md",
+      "size": 1350,
+      "executable": false,
+      "sha256": "86548edcb2a4804230fe00fded1f2760d2323c60cc6a7f7604a6030c02918b10"
+    },
+    {
+      "path": "docs/development/phase9-images.md",
+      "size": 1589,
+      "executable": false,
+      "sha256": "5d1feabe732a792c2576b6425896c9cfc2416e0dd964a397c1a6e66cba281ebc"
+    },
+    {
+      "path": "docs/development/roadmap.md",
+      "size": 7862,
+      "executable": false,
+      "sha256": "423a8a7930b41fe97b20c7d5738457d98b2f9f2de73591136ab5e1f13c49667c"
+    },
+    {
+      "path": "docs/development/workflow.md",
+      "size": 1264,
+      "executable": false,
+      "sha256": "1a0daf5dcedeb56c494c36ce9828d1f17830343d8373f2056987cbf6f76d9c89"
+    },
+    {
+      "path": "docs/installation/termux-arm64.md",
+      "size": 2370,
+      "executable": false,
+      "sha256": "48d45010498ee50709f23b75bbf08098dc7c031dd2ad55a80143bd1506a933fd"
+    },
+    {
+      "path": "docs/installation/ubuntu-host.md",
+      "size": 1931,
+      "executable": false,
+      "sha256": "2ceed5fb61510cd05fa989271f36449f715c0fad50876719ad3341769ffd5051"
+    },
+    {
+      "path": "docs/packages/jpm-architecture.md",
+      "size": 2018,
+      "executable": false,
+      "sha256": "604d4f7784aef5afe2d1337c9e53b949f96633c61999c256c20318b2a9af2b01"
+    },
+    {
+      "path": "init/README.md",
+      "size": 151,
+      "executable": false,
+      "sha256": "3fbba990ea0fda0c8a62f99d333f82ca5a746a641c6ed2213672782d385154f9"
+    },
+    {
+      "path": "init/grub/grub-aarch64.cfg.template",
+      "size": 336,
+      "executable": false,
+      "sha256": "21c58546b4493baf5989f7f4e702eddec605c6a85dbe14fcecbe3414f38164d1"
+    },
+    {
+      "path": "init/grub/grub-x86_64.cfg.template",
+      "size": 537,
+      "executable": false,
+      "sha256": "352dfcf609a1870cf91659346b5294c7b7203f16cfc7eba6f368287267f5a9a0"
+    },
+    {
+      "path": "init/ssh/sshd_config",
+      "size": 723,
+      "executable": false,
+      "sha256": "2c133a498ee7d55e214ab685cf2f0495560787c1465797cefe732c8508a85acf"
+    },
+    {
+      "path": "init/systemd/90-jinux-default.preset",
+      "size": 312,
+      "executable": false,
+      "sha256": "9c388788a0efc3a4d8dcec8fd65690ec4248cdfedadc13c52379b01946e174b3"
+    },
+    {
+      "path": "installer/README.md",
+      "size": 831,
+      "executable": false,
+      "sha256": "82c5bb717848e80ac4d183534b5347a90b3b42126956d0ec9f2ffd37fdfd97e3"
+    },
+    {
+      "path": "installer/jinux-install.sh",
+      "size": 4458,
+      "executable": true,
+      "sha256": "ef4c3359a99234dd6dd35e51fbae810b531e64fdf420f195354aea54105abf40"
+    },
+    {
+      "path": "jbuild/jbuild",
+      "size": 216,
+      "executable": true,
+      "sha256": "fa86d37e07285f3e126e6c61b5765af994adb4b68587f6ea34e12c715b3ff0e6"
+    },
+    {
+      "path": "jbuild/pyproject.toml",
+      "size": 259,
+      "executable": false,
+      "sha256": "14e75273c9c175fba28773b35ae77b4f85d78e5819fa83c6d68638d1504fafc6"
+    },
+    {
+      "path": "jbuild/src/__init__.py",
+      "size": 95,
+      "executable": false,
+      "sha256": "1f3976d810421d44233a92a60aebab1c2cd1e0f0e86d9849000a285131c54e23"
+    },
+    {
+      "path": "jbuild/src/base_system.py",
+      "size": 7968,
+      "executable": false,
+      "sha256": "2f7287c5da99bd545020f5515128bd933b1bcb3011a669609bca11863be3e510"
+    },
+    {
+      "path": "jbuild/src/cli.py",
+      "size": 19332,
+      "executable": false,
+      "sha256": "8001e4fa18cc5806cd5a035d47eec2ab264062610b884f2744b425f649702538"
+    },
+    {
+      "path": "jbuild/src/config.py",
+      "size": 5354,
+      "executable": false,
+      "sha256": "ba17547f31c407e3de94ddd8c6f763cda9a8111f1b58e1f28bc21d5c309a998f"
+    },
+    {
+      "path": "jbuild/src/constants.py",
+      "size": 1660,
+      "executable": false,
+      "sha256": "f81319383d9b667cd67855db5ddaa241c0e93e5e38e097a7a97a5147cc08c2b8"
+    },
+    {
+      "path": "jbuild/src/env_check.py",
+      "size": 5693,
+      "executable": false,
+      "sha256": "ed9224931e8523fff741798d1e892b7945365556f3556845a3ff2bd23f07601d"
+    },
+    {
+      "path": "jbuild/src/image.py",
+      "size": 5065,
+      "executable": false,
+      "sha256": "845f79d61175d697af76292e8e0cfe6e03761aa6ab9df89ba1269ee4da6d770b"
+    },
+    {
+      "path": "jbuild/src/jbuild_cli.py",
+      "size": 158,
+      "executable": false,
+      "sha256": "db99b0f774eceaa20f3e0a9ff5de1d593ebab65b4f20e9d789a089d4e4b15d17"
+    },
+    {
+      "path": "jbuild/src/system_init.py",
+      "size": 9122,
+      "executable": false,
+      "sha256": "bd23c3054af8fe7f0844b2588f2f273ddba99ae787b7b9c5e9d614fb7a5925ec"
+    },
+    {
+      "path": "jbuild/src/temp_system.py",
+      "size": 8538,
+      "executable": false,
+      "sha256": "4f4e3b910e552faed734e24104b32a58bfd3179b0472dc2540c678a4d0708c3a"
+    },
+    {
+      "path": "jbuild/src/testing.py",
+      "size": 5070,
+      "executable": false,
+      "sha256": "aefdc2e407a370607ebf09bb243330c4bda7827c4740c5c7157ba4a80add3767"
+    },
+    {
+      "path": "jbuild/src/toolchain.py",
+      "size": 7072,
+      "executable": false,
+      "sha256": "f6ca97b3a63714bcb6681dd8c99f58ce875bc5f51cb9b2ed01e17f039d93b5e3"
+    },
+    {
+      "path": "jbuild/tests/test_base_system.py",
+      "size": 2116,
+      "executable": false,
+      "sha256": "7f1f087d378d1f214e6061f809df856782e8cb24fbc95b12182528eb70b741da"
+    },
+    {
+      "path": "jbuild/tests/test_image.py",
+      "size": 2813,
+      "executable": false,
+      "sha256": "d0b539bae5efb503429c1c984fc822442b8589a5726a1bc5970998ee6297d5d4"
+    },
+    {
+      "path": "jbuild/tests/test_jbuild.py",
+      "size": 3512,
+      "executable": false,
+      "sha256": "b7b347693d5512436646ac160517e93fa92e26ecfa5706d7e44d3eaa9115a2b2"
+    },
+    {
+      "path": "jbuild/tests/test_release_phase10.py",
+      "size": 3520,
+      "executable": false,
+      "sha256": "a74a09451204bf002bb158b683393ea6666d3b8c40d9c15a52bac89debfedb1d"
+    },
+    {
+      "path": "jbuild/tests/test_system_init.py",
+      "size": 2991,
+      "executable": false,
+      "sha256": "078a7d78d50a2fd1757875ad2c1169799067079ddc1d7942a728f3f31b99fe9a"
+    },
+    {
+      "path": "jbuild/tests/test_temp_system.py",
+      "size": 2130,
+      "executable": false,
+      "sha256": "4060d57eef93ca319a1f0b905a7d51c48abb1b85da3677ea4fa4f6f806390f9b"
+    },
+    {
+      "path": "jbuild/tests/test_toolchain.py",
+      "size": 2349,
+      "executable": false,
+      "sha256": "809064f56c9fe6e961aeb0ed72b5ba242d712853ce8b95bfbbd4f3d0806a3d4a"
+    },
+    {
+      "path": "jpm/jpm",
+      "size": 308,
+      "executable": true,
+      "sha256": "9a2ea680699909d8de62b86acf7caef520f2d1f6f87b3636cede2acceb9010d6"
+    },
+    {
+      "path": "jpm/repository/README.md",
+      "size": 245,
+      "executable": false,
+      "sha256": "38989e6c49b385d887ba715849d89611f992b1cd61d21eb91e2da47850a54619"
+    },
+    {
+      "path": "jpm/specs/example-manifest.json",
+      "size": 628,
+      "executable": false,
+      "sha256": "b9a78fe5d342bcd3bb435ed31358786a4767728c1ffc156e51ef1daf701ab0e9"
+    },
+    {
+      "path": "jpm/specs/package-spec.md",
+      "size": 1756,
+      "executable": false,
+      "sha256": "7bde66d106098dbdf1b71199d89c258b775c158d87b26985128fec0f74b378e5"
+    },
+    {
+      "path": "jpm/specs/repository.schema.json",
+      "size": 1934,
+      "executable": false,
+      "sha256": "fe4d56f6e77ecbaf77bc032dae504546860322aadabbfd1c590288ee37c6964c"
+    },
+    {
+      "path": "jpm/src/__init__.py",
+      "size": 109,
+      "executable": false,
+      "sha256": "acc04e093fb5f14e9eb73e5c4731546c1bbe42a5b2e074a97a8420acc8b6b874"
+    },
+    {
+      "path": "jpm/src/archive.py",
+      "size": 11273,
+      "executable": false,
+      "sha256": "e2fbd56aa5564dff73f5eb3acf32df4493b75579d3b461330ec41229e4dbf93c"
+    },
+    {
+      "path": "jpm/src/cli.py",
+      "size": 7786,
+      "executable": false,
+      "sha256": "40886c132227abf23108bb7cf82686cc6caa9465bc6b268765e565bd6d46f303"
+    },
+    {
+      "path": "jpm/src/crypto.py",
+      "size": 4266,
+      "executable": false,
+      "sha256": "e87e8a2c8018c19067ff80ab6b5d7795cdfbb2a87e68e6b44e0fd599b59d835d"
+    },
+    {
+      "path": "jpm/src/database.py",
+      "size": 9940,
+      "executable": false,
+      "sha256": "5128f646c1717cf0cacef622ab9670a0e81ed8655184022a135621ee9f1546af"
+    },
+    {
+      "path": "jpm/src/engine.py",
+      "size": 20890,
+      "executable": false,
+      "sha256": "cb0ce933bf0a0ab2ed5efa46db341db1794073cad3f7f7ab89a2e5bed8d463c5"
+    },
+    {
+      "path": "jpm/src/errors.py",
+      "size": 815,
+      "executable": false,
+      "sha256": "a2eacf7e0f6a784580c1291ad6a9fe302518b3393907bf1b572aa3e7437a9fb6"
+    },
+    {
+      "path": "jpm/src/manifest.py",
+      "size": 4688,
+      "executable": false,
+      "sha256": "df6f601b54448171dd2e88e00e4d64602d5959f4e822d8ef11da8aeb4fa83d5f"
+    },
+    {
+      "path": "jpm/src/resolver.py",
+      "size": 4439,
+      "executable": false,
+      "sha256": "fa8fa22af2ea453982d05e0c7cfcc5172631f58f653f3cab8abbba06e3cad222"
+    },
+    {
+      "path": "jpm/src/version.py",
+      "size": 2185,
+      "executable": false,
+      "sha256": "5e7764ae22a7ce0a61fb61ff4e887ec7a4f1e6887d91026edc13c78f8e25d369"
+    },
+    {
+      "path": "jpm/tests/test_jpm_engine.py",
+      "size": 9326,
+      "executable": false,
+      "sha256": "3c4ef84a8358e9b146fb21be6389dd3b1d71aa0742d8e151616377912659482e"
+    },
+    {
+      "path": "jpm/tests/test_spec.py",
+      "size": 2312,
+      "executable": false,
+      "sha256": "2e7b8dbdc45f0b7749a57bc0240f1db6d019b8bf64c3dc1cbe565164de52d0b3"
+    },
+    {
+      "path": "packages/build-package.sh",
+      "size": 2655,
+      "executable": true,
+      "sha256": "a92e428b26371976b82160c8f18f78cabbc066b368e92ab3e1f031a03e4d6bea"
+    },
+    {
+      "path": "packages/catalog.json",
+      "size": 800,
+      "executable": false,
+      "sha256": "f5595f2299a747fa809a2f70a22ed8f7cba80ca7de24e94c1e2259f6d1301493"
+    },
+    {
+      "path": "packages/validate_recipes.py",
+      "size": 5357,
+      "executable": true,
+      "sha256": "90145dbcd602f54ee32020dd335f57db56c49b44810a0ef657f5540b4924da94"
+    },
+    {
+      "path": "packages/base/README.md",
+      "size": 230,
+      "executable": false,
+      "sha256": "aa54e80a69242a09a96870f491d0ee996f974e3902e05dbd1b76ebcde7416a53"
+    },
+    {
+      "path": "packages/base/ca-certificates.json",
+      "size": 587,
+      "executable": false,
+      "sha256": "1bb31321c543bf2ab87e5722d91f511fb314b3a5a244633d83f0e5c592eb3a13"
+    },
+    {
+      "path": "packages/base/openssl.json",
+      "size": 703,
+      "executable": false,
+      "sha256": "5965ce2050ce56e74b614d200554274369481c5d8ec106a152e4afda1d58a359"
+    },
+    {
+      "path": "packages/base/zlib.json",
+      "size": 547,
+      "executable": false,
+      "sha256": "1dafbc30f6761d25c3ee122dddf63f2583f2423913879ea571989e1d18e28e54"
+    },
+    {
+      "path": "packages/development/README.md",
+      "size": 169,
+      "executable": false,
+      "sha256": "72f3aaa346d315e3016199a7bc177867327d08bab2fcd73dd84d32b183e53c79"
+    },
+    {
+      "path": "packages/development/cmake.json",
+      "size": 635,
+      "executable": false,
+      "sha256": "6b3d6b25c3dc1f17f580aef7e8640f5a4c831ffcbddfd34e9f3f38f453f09000"
+    },
+    {
+      "path": "packages/development/git.json",
+      "size": 675,
+      "executable": false,
+      "sha256": "c09f65c25a4b4204cd8e719f2cd778c01cbe1f630eb14c423103a03f3f003b46"
+    },
+    {
+      "path": "packages/development/ninja.json",
+      "size": 613,
+      "executable": false,
+      "sha256": "598de83fa69f0ea59fd05e4bbf585b1b3bc27aa85ddef3bd6d314ed3bf8f057e"
+    },
+    {
+      "path": "packages/development/python.json",
+      "size": 729,
+      "executable": false,
+      "sha256": "bbc7251fb7636710cccd2333395589d7346aeffa3c8d75e2f3fa82309f52b8a0"
+    },
+    {
+      "path": "packages/networking/README.md",
+      "size": 162,
+      "executable": false,
+      "sha256": "a11743b3e474ec396275eca8b8acce65b2e9b6c9d07e9c0f867d53040655bb13"
+    },
+    {
+      "path": "packages/networking/bind-utils.json",
+      "size": 643,
+      "executable": false,
+      "sha256": "a030ef0b0146a2549d430e91c3469c7f41a7f4612c3c390cfa5ff68541105a4c"
+    },
+    {
+      "path": "packages/networking/curl.json",
+      "size": 683,
+      "executable": false,
+      "sha256": "ec42220ebbe681a576ccb655c070c7ebd84e242e7c5586ce6a8de7fb15cdf797"
+    },
+    {
+      "path": "packages/networking/wget.json",
+      "size": 664,
+      "executable": false,
+      "sha256": "51900fe8b507c76d757f6cd3f1b8a8cce5a24c644b4c777b036654a82f97ac01"
+    },
+    {
+      "path": "packages/server/README.md",
+      "size": 136,
+      "executable": false,
+      "sha256": "bd49611e39a72db8767a0f9abbbc6e2f9676cee2cec5dc72467f402063d54d31"
+    },
+    {
+      "path": "packages/server/nginx.json",
+      "size": 716,
+      "executable": false,
+      "sha256": "09a3fa81cd530113d077256a2cb48558c6f05b6fd785caf3c2eb1187e9e135e1"
+    },
+    {
+      "path": "packages/server/tmux.json",
+      "size": 574,
+      "executable": false,
+      "sha256": "beccf1a9f079aad7934efa4b24c03463207730c09900a3d4f10f6fef95ea8cf2"
+    },
+    {
+      "path": "packages/tests/test_recipes.py",
+      "size": 1788,
+      "executable": false,
+      "sha256": "a7219b2d4964282af577486a2230a2b656bf6f0e0853e62472bdb0a287730ea9"
+    },
+    {
+      "path": "releases/README.md",
+      "size": 198,
+      "executable": false,
+      "sha256": "1ad071ac6d27c0e4e0e4bb0f1e821dd183ba83097377f6871da366ac02bb27bf"
+    },
+    {
+      "path": "releases/RELEASE_NOTES-0.1.0-alpha.md",
+      "size": 2704,
+      "executable": false,
+      "sha256": "0aa0d6377e30b266595407b32ad83c394a7e49fdbfa5336ccd8b4135162cb59b"
+    },
+    {
+      "path": "rootfs/README.md",
+      "size": 166,
+      "executable": false,
+      "sha256": "175b237826b0c1935baa768d1030bd4e80e2d22d21526aaf12977ee0e6fb54bf"
+    },
+    {
+      "path": "scripts/check-host.sh",
+      "size": 2207,
+      "executable": true,
+      "sha256": "2321943b3ab6b05db608229aeb95f58b76277e9c4fcd902c0b5afba5369c6ae3"
+    },
+    {
+      "path": "scripts/fetch-sources.sh",
+      "size": 1477,
+      "executable": true,
+      "sha256": "a6bc7e0a0fd97c6c24430af22adedb8ee8c76936c0010b5d1cffd08243e4f332"
+    },
+    {
+      "path": "scripts/release-manifest.py",
+      "size": 3083,
+      "executable": true,
+      "sha256": "d99903803082626d98e61b0d35af9f7a466a002d1ff4e6060a6b191274a64cf6"
+    },
+    {
+      "path": "scripts/setup-dirs.sh",
+      "size": 1021,
+      "executable": true,
+      "sha256": "a07445fde8efae0007ffc173bce793005ec5c89a6093334cae51f4fb99377d59"
+    },
+    {
+      "path": "scripts/lib/common.sh",
+      "size": 1508,
+      "executable": false,
+      "sha256": "d0934d929e7e6615ed02f183c3255d486c047fbd3e1d9d9058c8a7744ca4b772"
+    },
+    {
+      "path": "tests/qemu-boot-test.sh",
+      "size": 5427,
+      "executable": true,
+      "sha256": "69ac1132c9eb6dbacb52a0483f09928bdd8afa66dd0fb606af2b4f5adff50c47"
+    },
+    {
+      "path": "tests/run_tests.sh",
+      "size": 4422,
+      "executable": true,
+      "sha256": "f333c2990828d14a2c2ee0d2538c2ca9dce4e1901c34dddd41a480fb508572b6"
+    },
+    {
+      "path": "tests/security-audit.py",
+      "size": 9127,
+      "executable": true,
+      "sha256": "c9212a540a9fbeb2c083a23b00b65e1610f5c3552883a7d198a8ed7550313f87"
+    },
+    {
+      "path": "utilities/README.md",
+      "size": 958,
+      "executable": false,
+      "sha256": "ffe029eac0ad6d2e17d5bd6b991640f80a77ee1e8b808eb7995f36a62f524e45"
+    },
+    {
+      "path": "utilities/bin/jdoctor",
+      "size": 3697,
+      "executable": true,
+      "sha256": "614da906b1b05183a0dffa5761067b1da457375ec3c953c9c75138cd8a835cbb"
+    },
+    {
+      "path": "utilities/bin/jinfo",
+      "size": 1585,
+      "executable": true,
+      "sha256": "f31859701534216bba2f5b899e492489a8c39f780999e24b3bc55e71a99dfc6a"
+    },
+    {
+      "path": "utilities/bin/jlogs",
+      "size": 2243,
+      "executable": true,
+      "sha256": "6da8f621f979bcf73bd7575c63242164da66c0df13fb05ad8ce9af6ed7d90c42"
+    },
+    {
+      "path": "utilities/bin/jnetwork",
+      "size": 2558,
+      "executable": true,
+      "sha256": "71374033548590ef8d03781b6c90624e37a3fe2382145e953d085bd39c7f9061"
+    },
+    {
+      "path": "utilities/bin/jservice",
+      "size": 2009,
+      "executable": true,
+      "sha256": "6f3bff2e609396b2c89d17bcc216dab53b21942a5089ee4832694e430cacfce3"
+    },
+    {
+      "path": "utilities/bin/jsetup",
+      "size": 3101,
+      "executable": true,
+      "sha256": "4aa2512341497f7c273c076eefff6529da2b3168484340a49cc693da83026fc2"
+    },
+    {
+      "path": "utilities/bin/jupdate",
+      "size": 2556,
+      "executable": true,
+      "sha256": "3b6878b75fb628eabb935812a7b382e6620a51574ec519b88e31eb6ba20b2dac"
+    },
+    {
+      "path": "utilities/bin/jusers",
+      "size": 5029,
+      "executable": true,
+      "sha256": "1f8c4d584bd539f6f7d7b901c270df824b650aaa469dd3e5586af368c1e93255"
+    },
+    {
+      "path": "utilities/lib/common.py",
+      "size": 4012,
+      "executable": false,
+      "sha256": "c17bb1eda7b1259b9c272f357d59cd3574dfd44d38cd50aa2f213e9ab2a99360"
+    },
+    {
+      "path": "utilities/tests/test_utilities.py",
+      "size": 5426,
+      "executable": false,
+      "sha256": "16fb568441d76debd4f230ed3b068134e600e6a44a18d6e571976934d420333c"
+    }
+  ]
+}

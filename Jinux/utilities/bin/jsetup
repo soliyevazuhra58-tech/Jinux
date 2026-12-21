@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""jsetup — Safe initial system configuration helper (dry-run by default; no hardcoded secrets)."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+import common  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="jsetup",
+        description="Configure Jinux hostname, timezone, locale, and keymap safely (dry-run by default)",
+    )
+    parser.add_argument("--root", default="/", help="Target root filesystem (default: /)")
+    parser.add_argument("--hostname", help="Set system hostname (RFC 1123 label)")
+    parser.add_argument("--timezone", default="UTC", help="IANA timezone name (e.g. UTC)")
+    parser.add_argument("--locale", default="C.UTF-8", help="System locale (e.g. C.UTF-8)")
+    parser.add_argument("--keymap", default="us", help="Console keymap (e.g. us)")
+    parser.add_argument("--apply", action="store_true", help="Write changes (requires Jinux root or non-/)")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    actions: list[dict[str, str]] = []
+    try:
+        if args.hostname:
+            host = common.validate_hostname(args.hostname)
+            actions.append({"target": str(root / "etc" / "hostname"), "value": f"{host}\n"})
+        if "/" in args.timezone and ".." in args.timezone:
+            raise ValueError(f"Invalid timezone: {args.timezone!r}")
+        actions.append({"target": str(root / "etc" / "locale.conf"), "value": f"LANG={args.locale}\n"})
+        actions.append({"target": str(root / "etc" / "vconsole.conf"), "value": f"KEYMAP={args.keymap}\n"})
+    except ValueError as exc:
+        print(f"[jsetup] Error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.apply and root == Path("/") and not common.is_jinux_target(root):
+        print(
+            "[jsetup] Refusing to modify non-Jinux host '/' directly. Pass --root <staging> or omit --apply.",
+            file=sys.stderr,
+        )
+        return 2
+
+    applied = False
+    if args.apply:
+        for item in actions:
+            target = Path(item["target"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(item["value"], encoding="utf-8")
+            target.chmod(0o644)
+        applied = True
+
+    payload = {
+        "root": str(root),
+        "mode": "apply" if applied else "dry-run",
+        "timezone": args.timezone,
+        "actions": actions,
+        "credentials_note": "No passwords or SSH keys are hardcoded; set them interactively via passwd/ssh-copy-id.",
+    }
+    lines = [
+        f"Jinux Setup ({payload['mode']}) — root={root}",
+        *[f"  [{'WROTE' if applied else 'PLAN '}] {a['target']} <- {a['value'].strip()}" for a in actions],
+        f"Note: {payload['credentials_note']}",
+    ]
+    common.emit(payload, args.json, "\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
