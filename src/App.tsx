@@ -62,8 +62,56 @@ const NAV_ITEMS: { id: ViewId; label: string; icon: typeof LayoutGrid }[] = [
 ];
 
 export default function App() {
-  const [portalPage, setPortalPage] = useState<PortalPage>('home');
-  const [view, setView] = useState<ViewId>('overview');
+  const initialRoute = resolveRoute(window.location.pathname);
+  const [portalPage, setPortalPage] = useState<PortalPage>(initialRoute.portalPage);
+  const [view, setView] = useState<ViewId>(initialRoute.view);
+
+  const navigatePortal = (page: PortalPage) => {
+    setPortalPage(page);
+    const nextPath = routePath(page, page === 'workbench' ? view : 'overview');
+    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const navigateView = (nextView: ViewId) => {
+    setPortalPage('workbench');
+    setView(nextView);
+    const nextPath = routePath('workbench', nextView);
+    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
+  };
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const route = resolveRoute(window.location.pathname);
+      setPortalPage(route.portalPage);
+      setView(route.view);
+    };
+    window.addEventListener('popstate', syncFromLocation);
+    return () => window.removeEventListener('popstate', syncFromLocation);
+  }, []);
+
+function resolveRoute(pathname: string): { portalPage: PortalPage; view: ViewId } {
+  const path = pathname.replace(/\\/+$/, '') || '/';
+  if (path === '/documents' || path === '/docs') return { portalPage: 'docs', view: 'overview' };
+  if (path === '/download') return { portalPage: 'download', view: 'overview' };
+  if (path === '/packages') return { portalPage: 'packages', view: 'overview' };
+  if (path === '/workbench') return { portalPage: 'workbench', view: 'overview' };
+  if (path.startsWith('/workbench/')) {
+    const slug = path.slice('/workbench/'.length);
+    const match = NAV_ITEMS.find((item) => item.id === slug);
+    return { portalPage: 'workbench', view: match?.id ?? 'overview' };
+  }
+  return { portalPage: 'home', view: 'overview' };
+}
+
+function routePath(portalPage: PortalPage, view: ViewId): string {
+  if (portalPage === 'docs') return '/documents';
+  if (portalPage === 'download') return '/download';
+  if (portalPage === 'packages') return '/packages';
+  if (portalPage === 'workbench') return view === 'overview' ? '/workbench/overview' : `/workbench/${view}`;
+  return '/home';
+}
+
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const [treeData, setTreeData] = useState<TreeResponse | null>(null);
@@ -151,7 +199,7 @@ export default function App() {
   if (portalPage !== 'workbench') {
     return (
       <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-        <PortalHeader activePage={portalPage} onNavigate={setPortalPage} />
+        <PortalHeader activePage={portalPage} onNavigate={navigatePortal} />
         <main className="flex-1">
           {portalPage === 'home' && (
             <PortalHome
@@ -191,7 +239,7 @@ export default function App() {
         <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5">
           <button
             type="button"
-            onClick={() => setPortalPage('home')}
+            onClick={() => navigatePortal('home')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           >
             Jinux
@@ -226,7 +274,7 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  setView(item.id);
+                  navigateView(item.id);
                   setMobileNavOpen(false);
                 }}
                 className={`flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm transition-colors whitespace-nowrap shrink-0 ${
@@ -280,7 +328,7 @@ export default function App() {
             <OverviewView
               treeData={treeData}
               doctor={doctor}
-              onNavigate={setView}
+              onNavigate={navigateView}
               onOpenFile={handleOpenFile}
             />
           )}
