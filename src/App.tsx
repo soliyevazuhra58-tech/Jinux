@@ -194,8 +194,7 @@ function routePath(portalPage: PortalPage, view: ViewId): string {
   }, [fetchTree, fetchPortalSummary, fetchDoctor, loadFile]);
 
   const handleOpenFile = (filePath: string) => {
-    setPortalPage('workbench');
-    setView('repository');
+    navigateView('repository');
     void loadFile(filePath);
   };
 
