@@ -1,0 +1,12 @@
+# Jinux PRoot-Distro plugin
+# Generated release metadata must replace @JINUX_ROOTFS_URL@ and @JINUX_ROOTFS_SHA256@.
+DISTRO_NAME="Jinux"
+DISTRO_COMMENT="Independent Jinux ARM64 userland; runs on the Android host kernel."
+TARBALL_STRIP_OPT=0
+TARBALL_URL['aarch64']="@JINUX_ROOTFS_URL@"
+TARBALL_SHA256['aarch64']="@JINUX_ROOTFS_SHA256@"
+
+distro_setup() {
+    # PRoot cannot boot systemd as PID 1. Use an interactive shell session.
+    run_proot_cmd /bin/sh -c 'mkdir -p /root'
+}
