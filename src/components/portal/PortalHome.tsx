@@ -275,8 +275,7 @@ export function PortalHome({
               Ready to explore Jinux?
             </h2>
             <p className="mt-3 text-base text-slate-300">
-              Download the latest alpha release, browse available software packages, or open the
-              project workbench anytime.
+              Download the latest alpha release, browse available software packages, or explore the project documentation.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
@@ -288,10 +287,10 @@ export function PortalHome({
               </a>
               <button
                 type="button"
-                onClick={() => onNavigate('workbench')}
+                onClick={() => onNavigate('docs')}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 px-5 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-slate-800 whitespace-nowrap"
               >
-                <span>Open Workbench</span>
+                <span>Read Documentation</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
