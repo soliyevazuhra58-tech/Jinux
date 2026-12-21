@@ -39,9 +39,6 @@ export function PortalFooter({ onNavigate }: PortalFooterProps) {
           <button type="button" onClick={() => go('docs')} className="hover:text-slate-900 whitespace-nowrap">
             Documentation
           </button>
-          <button type="button" onClick={() => go('workbench')} className="hover:text-slate-900 whitespace-nowrap">
-            Workbench
-          </button>
         </nav>
       </div>
     </footer>
