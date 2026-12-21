@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { JinuxLogo } from './JinuxLogo';
 
-export type PortalPage = 'home' | 'download' | 'packages' | 'docs' | 'workbench';
+export type PortalPage = 'home' | 'download' | 'packages' | 'docs';
 
 interface PortalHeaderProps {
   activePage: PortalPage;
@@ -14,7 +14,6 @@ const NAV_LINKS: { id: PortalPage; label: string }[] = [
   { id: 'download', label: 'Download' },
   { id: 'packages', label: 'Packages' },
   { id: 'docs', label: 'Docs' },
-  { id: 'workbench', label: 'Workbench' },
 ];
 
 export function PortalHeader({ activePage, onNavigate }: PortalHeaderProps) {
