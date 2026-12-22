@@ -1,50 +1,61 @@
 # Jinux on Termux through PRoot-Distro
 
-Jinux is intended to provide its own ARM64 root filesystem. It must not be assembled from Ubuntu, Debian, Alpine, or another distribution's root filesystem.
+Jinux provides its own ARM64 userland built from upstream source packages. The runtime rootfs is not copied from Ubuntu, Debian, Alpine, or another distribution. Buildroot is used only as a source-build and cross-toolchain orchestrator; it is not installed inside Jinux.
 
-## Important release status
+## Build and release status
 
-The PRoot-Distro integration is being prepared. A usable installation requires a completed, tested ARM64 Jinux rootfs archive published as a GitHub Release, together with its SHA-256 digest. The repository's current rootfs staging directory is not yet a released rootfs, so there is no valid download URL or checksum to install today.
+The repository now contains an ARM64 Buildroot external tree and a GitHub Actions workflow at `.github/workflows/jinux-arm64-rootfs.yml`. The workflow builds the AArch64 userland, adds Jinux's own JPM and utilities, validates the architecture and dynamic loader, then creates:
 
-## Requirements for a release
+- `jinux-aarch64-rootfs.tar.xz`
+- `jinux-aarch64-rootfs.tar.xz.sha256`
 
-The archive must contain the Jinux filesystem at its archive root, including at minimum:
+A successful workflow run is required before the archive is installable. A manual workflow run stores the files as an Actions artifact. A version tag (for example, `v0.1.0-alpha`) triggers a build and attaches the archive and checksum to a GitHub Release. Do not use a release URL until that release actually contains both assets.
 
-- `/etc/os-release` identifying `ID=jinux`
-- ARM64/AArch64 ELF executables and the matching dynamic loader
-- Jinux-built glibc and core userland
-- `/bin/sh` and a working login shell
-- `/etc/passwd`, `/etc/group`, and basic device/runtime directory support
+This is an initial bootstrap rootfs. It is separate from, and does not claim to finish, the repository's planned hand-maintained LFS Phase 2–5 build pipeline.
 
-The rootfs must be built from the Jinux source/toolchain pipeline and tested on ARM64. Do not substitute an Ubuntu or Debian rootfs.
+## Install on Termux (PRoot-Distro v5)
 
-## Register the PRoot-Distro plugin
-
-After a verified Jinux ARM64 rootfs release exists, install PRoot-Distro and register its plugin:
+Install prerequisites:
 
 ```bash
-pkg update && pkg install proot-distro git -y
+pkg update
+pkg install proot-distro git curl coreutils -y
 git clone https://github.com/soliyevazuhra58-tech/Jinux.git
 cd Jinux/Jinux
-bash termux/proot-distro/install-plugin.sh \
-  "https://github.com/soliyevazuhra58-tech/Jinux/releases/download/VERSION/jinux-aarch64-rootfs.tar.xz" \
-  "REPLACE_WITH_RELEASE_SHA256"
-proot-distro install jinux
+```
+
+After a successful GitHub Release has published the two ARM64 assets, run:
+
+```bash
+bash termux/install-jinux.sh v0.1.0-alpha
+```
+
+Replace the release tag with the exact published tag. The installer downloads the archive and checksum over HTTPS, verifies SHA-256, and uses PRoot-Distro v5's local tarball installation mode.
+
+Start Jinux:
+
+```bash
 proot-distro login jinux
 ```
 
-Replace the example URL and digest with the exact values published in the release. The helper rejects non-HTTPS URLs and malformed SHA-256 values.
+Inside Jinux, try:
+
+```bash
+cat /etc/os-release
+jinfo
+jdoctor
+jpm status
+```
 
 ## Runtime limitations
 
-PRoot provides a root-like user-space environment; it does not boot a separate kernel. Jinux uses the Android device's running kernel. A normal PRoot session cannot run Jinux's systemd as PID 1, mount filesystems, load kernel modules, or access real block devices. Start an interactive shell and user-space services directly.
+PRoot provides a root-like user-space environment; it does not boot a separate kernel. Jinux uses the Android device's running kernel. A normal PRoot session cannot run Jinux's systemd as PID 1, mount real filesystems, load kernel modules, or access real block devices. The image therefore starts an interactive Bash session and user-space tools.
 
 ## Release validation checklist
 
-- [ ] Build ARM64 rootfs only from Jinux's own build outputs.
-- [ ] Verify `/etc/os-release` reports Jinux.
-- [ ] Verify every ELF binary is AArch64 and its interpreter exists.
-- [ ] Test shell, package manager, DNS, TLS, and basic utilities in PRoot.
-- [ ] Create archive with numeric ownership and required symlinks preserved.
-- [ ] Publish archive and SHA-256 digest in a versioned GitHub Release.
-- [ ] Test clean installation on a separate Termux environment.
+- [ ] GitHub Actions ARM64 build completes successfully.
+- [ ] `/etc/os-release` reports `ID=jinux`.
+- [ ] Bash, Python, and the ELF dynamic loader are AArch64.
+- [ ] SHA-256 verification succeeds before installation.
+- [ ] Clean install and login work on a separate Termux environment.
+- [ ] `jinfo`, `jdoctor`, and `jpm status` run inside PRoot.
