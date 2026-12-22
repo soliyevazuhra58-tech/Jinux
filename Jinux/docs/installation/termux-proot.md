@@ -9,7 +9,7 @@ The repository now contains an ARM64 Buildroot external tree and a GitHub Action
 - `jinux-aarch64-rootfs.tar.xz`
 - `jinux-aarch64-rootfs.tar.xz.sha256`
 
-A successful workflow run is required before the archive is installable. A manual workflow run stores the files as an Actions artifact. A version tag (for example, `v0.1.0-alpha`) triggers a build and attaches the archive and checksum to a GitHub Release. Do not use a release URL until that release actually contains both assets.
+A successful workflow run is required before the archive is installable. Run the workflow manually from the GitHub Actions tab. Leave `release_tag` empty to store the files as an Actions artifact, or enter a tag such as `v0.1.0-alpha` to publish the archive and checksum as a GitHub Release after the build succeeds. Do not use a release URL until that release actually contains both assets.
 
 This is an initial bootstrap rootfs. It is separate from, and does not claim to finish, the repository's planned hand-maintained LFS Phase 2–5 build pipeline.
 
