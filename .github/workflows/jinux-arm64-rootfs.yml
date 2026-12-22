@@ -60,7 +60,7 @@ jobs:
 
           for utility in "$TARGET/usr/lib/jinux/bin/"*; do
             name="$(basename "$utility")"
-            ln -sfn "/usr/lib/jinux/utilities-bin/$name" "$TARGET/usr/bin/$name"
+            ln -sfn "/usr/lib/jinux/bin/$name" "$TARGET/usr/bin/$name"
           done
 
           cat > "$TARGET/usr/bin/jpm" <<'EOF'
