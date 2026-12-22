@@ -52,8 +52,85 @@ jobs:
 
           test -x "$TARGET/bin/bash"
           test -x "$TARGET/usr/bin/python3"
+
+          # Buildroot regenerates /usr/lib/os-release after applying the overlay.
+          # Replace that generated identity with Jinux's release metadata.
+          VERSION="${RELEASE_TAG:-$(cat "$ROOT/VERSION")}"
+          VERSION="${VERSION#v}"
+          cat > "$TARGET/usr/lib/os-release" <<EOF
+          NAME="Jinux"
+          PRETTY_NAME="Jinux GNU/Linux $VERSION"
+          ID=jinux
+          ID_LIKE=linux
+          VERSION="$VERSION"
+          VERSION_ID="$VERSION"
+          VERSION_CODENAME="alpha"
+          HOME_URL="https://github.com/soliyevazuhra58-tech/Jinux"
+          EOF
+          ln -sfn ../usr/lib/os-release "$TARGET/etc/os-release"
           test -f "$TARGET/etc/os-release"
-          grep -q '^ID=jinux$' "$TARGET/etc/os-release"
+          grep -q '^ID=jinux
+          # Install Jinux's own package manager and system utilities.
+          cp -a "$ROOT/jpm" "$TARGET/usr/lib/jinux/jpm"
+          cp -a "$ROOT/utilities/bin" "$TARGET/usr/lib/jinux/bin"
+          cp -a "$ROOT/utilities/lib" "$TARGET/usr/lib/jinux/lib"
+          chmod 0755 "$TARGET/usr/lib/jinux/jpm/jpm"
+          find "$TARGET/usr/lib/jinux/bin" -type f -exec chmod 0755 {} +
+
+          for utility in "$TARGET/usr/lib/jinux/bin/"*; do
+            name="$(basename "$utility")"
+            ln -sfn "/usr/lib/jinux/bin/$name" "$TARGET/usr/bin/$name"
+          done
+
+          cat > "$TARGET/usr/bin/jpm" <<'EOF'
+          #!/bin/sh
+          export PYTHONPATH="/usr/lib/jinux/jpm/src${PYTHONPATH:+:$PYTHONPATH}"
+          export PYTHONDONTWRITEBYTECODE=1
+          exec python3 /usr/lib/jinux/jpm/src/cli.py "$@"
+          EOF
+          chmod 0755 "$TARGET/usr/bin/jpm"
+
+          # PRoot sessions use Android's kernel and an interactive shell, not systemd PID 1.
+          ln -sfn bash "$TARGET/bin/sh"
+          mkdir -p "$TARGET/root" "$TARGET/tmp" "$TARGET/run"             "$TARGET/var/tmp" "$TARGET/var/lib/jpm"             "$TARGET/var/cache/jpm" "$TARGET/etc/jpm/keys"
+          chmod 1777 "$TARGET/tmp" "$TARGET/var/tmp"
+
+          # Ensure the dynamic loader and every installed executable are AArch64.
+          readelf -h "$TARGET/bin/bash" | grep -q 'AArch64'
+          readelf -h "$TARGET/usr/bin/python3" | grep -q 'AArch64'
+          test -e "$TARGET/lib/ld-linux-aarch64.so.1" ||             test -e "$TARGET/lib64/ld-linux-aarch64.so.1"
+          test -L "$TARGET/bin/sh"
+          test "$(readlink "$TARGET/bin/sh")" = "bash"
+
+          # Create a reproducible archive with root ownership preserved.
+          tar -C "$TARGET"             --sort=name             --mtime='UTC 1970-01-01'             --owner=0 --group=0 --numeric-owner             --format=posix             --pax-option=delete=atime,delete=ctime             -cJf "$OUT/jinux-aarch64-rootfs.tar.xz" .
+          cd "$OUT"
+          sha256sum jinux-aarch64-rootfs.tar.xz > jinux-aarch64-rootfs.tar.xz.sha256
+          tar -tJf jinux-aarch64-rootfs.tar.xz | grep -q '^./etc/os-release$'
+          ls -lh jinux-aarch64-rootfs.tar.xz jinux-aarch64-rootfs.tar.xz.sha256
+
+      - name: Upload rootfs build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jinux-aarch64-rootfs
+          path: |
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release assets
+        if: inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          target_commitish: main
+          name: Jinux ${{ inputs.release_tag }}
+          generate_release_notes: true
+          files: |
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz.sha256
+ "$TARGET/etc/os-release"
 
           # Install Jinux's own package manager and system utilities.
           cp -a "$ROOT/jpm" "$TARGET/usr/lib/jinux/jpm"
