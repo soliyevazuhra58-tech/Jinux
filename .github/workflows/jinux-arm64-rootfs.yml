@@ -1,0 +1,115 @@
+name: Build Jinux ARM64 PRoot rootfs
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-arm64-rootfs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout Jinux
+        uses: actions/checkout@v4
+
+      - name: Install Buildroot host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y             build-essential             bc             cpio             file             libncurses-dev             libssl-dev             patch             perl             python3             rsync             unzip             wget             xz-utils
+
+      - name: Download Buildroot source
+        run: |
+          wget --https-only --tries=3             https://buildroot.org/downloads/buildroot-2026.11.tar.xz             -O "$RUNNER_TEMP/buildroot.tar.xz"
+          mkdir -p "$RUNNER_TEMP/buildroot"
+          tar -xJf "$RUNNER_TEMP/buildroot.tar.xz"             --strip-components=1 -C "$RUNNER_TEMP/buildroot"
+
+      - name: Configure Jinux ARM64
+        run: |
+          make -C "$RUNNER_TEMP/buildroot"             BR2_EXTERNAL="$GITHUB_WORKSPACE/Jinux/buildroot-external"             O="$RUNNER_TEMP/jinux-output"             jinux_aarch64_defconfig
+          grep -E '^(BR2_aarch64|BR2_TOOLCHAIN_BUILDROOT_GLIBC|BR2_PACKAGE_BASH|BR2_PACKAGE_PYTHON3)='             "$RUNNER_TEMP/jinux-output/.config"
+
+      - name: Build Jinux userland from source
+        run: |
+          make -C "$RUNNER_TEMP/buildroot"             O="$RUNNER_TEMP/jinux-output"             -j2
+
+      - name: Assemble and validate Jinux rootfs
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          ROOT="$GITHUB_WORKSPACE/Jinux"
+          TARGET="$RUNNER_TEMP/jinux-output/target"
+          OUT="$RUNNER_TEMP/jinux-release"
+          mkdir -p "$OUT" "$TARGET/usr/lib/jinux" "$TARGET/usr/bin"
+
+          test -x "$TARGET/bin/bash"
+          test -x "$TARGET/usr/bin/python3"
+          test -f "$TARGET/etc/os-release"
+          grep -q '^ID=jinux$' "$TARGET/etc/os-release"
+
+          # Install Jinux's own package manager and system utilities.
+          cp -a "$ROOT/jpm" "$TARGET/usr/lib/jinux/jpm"
+          cp -a "$ROOT/utilities/bin" "$TARGET/usr/lib/jinux/utilities-bin"
+          cp -a "$ROOT/utilities/lib" "$TARGET/usr/lib/jinux/utilities-lib"
+          chmod 0755 "$TARGET/usr/lib/jinux/jpm/jpm"
+          find "$TARGET/usr/lib/jinux/utilities-bin" -type f -exec chmod 0755 {} +
+
+          for utility in "$TARGET/usr/lib/jinux/utilities-bin/"*; do
+            name="$(basename "$utility")"
+            ln -sfn "/usr/lib/jinux/utilities-bin/$name" "$TARGET/usr/bin/$name"
+          done
+
+          cat > "$TARGET/usr/bin/jpm" <<'EOF'
+          #!/bin/sh
+          export PYTHONPATH="/usr/lib/jinux/jpm/src${PYTHONPATH:+:$PYTHONPATH}"
+          export PYTHONDONTWRITEBYTECODE=1
+          exec python3 /usr/lib/jinux/jpm/src/cli.py "$@"
+          EOF
+          chmod 0755 "$TARGET/usr/bin/jpm"
+
+          # PRoot sessions use Android's kernel and an interactive shell, not systemd PID 1.
+          ln -sfn bash "$TARGET/bin/sh"
+          mkdir -p "$TARGET/root" "$TARGET/tmp" "$TARGET/run"             "$TARGET/var/tmp" "$TARGET/var/lib/jpm"             "$TARGET/var/cache/jpm" "$TARGET/etc/jpm/keys"
+          chmod 1777 "$TARGET/tmp" "$TARGET/var/tmp"
+
+          VERSION="$(cat "$ROOT/VERSION")"
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          sed -i "s/0.1.0-alpha/$VERSION/g" "$TARGET/etc/os-release"
+
+          # Ensure the dynamic loader and every installed executable are AArch64.
+          readelf -h "$TARGET/bin/bash" | grep -q 'AArch64'
+          readelf -h "$TARGET/usr/bin/python3" | grep -q 'AArch64'
+          test -e "$TARGET/lib/ld-linux-aarch64.so.1" ||             test -e "$TARGET/lib64/ld-linux-aarch64.so.1"
+          test -L "$TARGET/bin/sh"
+          test "$(readlink "$TARGET/bin/sh")" = "bash"
+
+          # Create a reproducible archive with root ownership preserved.
+          tar -C "$TARGET"             --sort=name             --mtime='UTC 1970-01-01'             --owner=0 --group=0 --numeric-owner             --format=posix             --pax-option=delete=atime,delete=ctime             -cJf "$OUT/jinux-aarch64-rootfs.tar.xz" .
+          cd "$OUT"
+          sha256sum jinux-aarch64-rootfs.tar.xz > jinux-aarch64-rootfs.tar.xz.sha256
+          tar -tJf jinux-aarch64-rootfs.tar.xz | grep -q '^./etc/os-release$'
+          ls -lh jinux-aarch64-rootfs.tar.xz jinux-aarch64-rootfs.tar.xz.sha256
+
+      - name: Upload rootfs build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jinux-aarch64-rootfs
+          path: |
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz
+            ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz.sha256
