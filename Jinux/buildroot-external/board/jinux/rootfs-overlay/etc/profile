@@ -1,0 +1,9 @@
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+export EDITOR="${EDITOR:-vi}"
+export PAGER="${PAGER:-less}"
+export LANG="${LANG:-C.UTF-8}"
+if [ -d /etc/profile.d ]; then
+  for profile in /etc/profile.d/*.sh; do
+    [ -r "$profile" ] && . "$profile"
+  done
+fi
