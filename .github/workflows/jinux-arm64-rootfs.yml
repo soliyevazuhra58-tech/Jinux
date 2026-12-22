@@ -53,12 +53,12 @@ jobs:
 
           # Install Jinux's own package manager and system utilities.
           cp -a "$ROOT/jpm" "$TARGET/usr/lib/jinux/jpm"
-          cp -a "$ROOT/utilities/bin" "$TARGET/usr/lib/jinux/utilities-bin"
-          cp -a "$ROOT/utilities/lib" "$TARGET/usr/lib/jinux/utilities-lib"
+          cp -a "$ROOT/utilities/bin" "$TARGET/usr/lib/jinux/bin"
+          cp -a "$ROOT/utilities/lib" "$TARGET/usr/lib/jinux/lib"
           chmod 0755 "$TARGET/usr/lib/jinux/jpm/jpm"
-          find "$TARGET/usr/lib/jinux/utilities-bin" -type f -exec chmod 0755 {} +
+          find "$TARGET/usr/lib/jinux/bin" -type f -exec chmod 0755 {} +
 
-          for utility in "$TARGET/usr/lib/jinux/utilities-bin/"*; do
+          for utility in "$TARGET/usr/lib/jinux/bin/"*; do
             name="$(basename "$utility")"
             ln -sfn "/usr/lib/jinux/utilities-bin/$name" "$TARGET/usr/bin/$name"
           done
