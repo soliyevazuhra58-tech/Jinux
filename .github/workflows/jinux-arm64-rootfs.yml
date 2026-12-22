@@ -2,9 +2,11 @@ name: Build Jinux ARM64 PRoot rootfs
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
+    inputs:
+      release_tag:
+        description: "Optional release tag to publish after a successful build (example: v0.1.0-alpha)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -39,6 +41,8 @@ jobs:
 
       - name: Assemble and validate Jinux rootfs
         shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -Eeuo pipefail
           ROOT="$GITHUB_WORKSPACE/Jinux"
@@ -76,10 +80,8 @@ jobs:
           mkdir -p "$TARGET/root" "$TARGET/tmp" "$TARGET/run"             "$TARGET/var/tmp" "$TARGET/var/lib/jpm"             "$TARGET/var/cache/jpm" "$TARGET/etc/jpm/keys"
           chmod 1777 "$TARGET/tmp" "$TARGET/var/tmp"
 
-          VERSION="$(cat "$ROOT/VERSION")"
-          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
-            VERSION="${GITHUB_REF_NAME#v}"
-          fi
+          VERSION="${RELEASE_TAG:-$(cat "$ROOT/VERSION")}"
+          VERSION="${VERSION#v}"
           sed -i "s/0.1.0-alpha/$VERSION/g" "$TARGET/etc/os-release"
 
           # Ensure the dynamic loader and every installed executable are AArch64.
@@ -107,9 +109,13 @@ jobs:
           retention-days: 30
 
       - name: Publish GitHub Release assets
-        if: startsWith(github.ref, 'refs/tags/')
+        if: inputs.release_tag != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.release_tag }}
+          target_commitish: main
+          name: Jinux ${{ inputs.release_tag }}
+          generate_release_notes: true
           files: |
             ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz
             ${{ runner.temp }}/jinux-release/jinux-aarch64-rootfs.tar.xz.sha256
