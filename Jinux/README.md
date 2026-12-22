@@ -6,7 +6,7 @@
 - **Current Phase:** Phase 10 — Testing & Release (`jbuild test`, security audit, QEMU harness, `0.1.0-alpha` release notes & manifest)
 - **Interface:** Command-line / Terminal only (no graphical desktop environment)
 - **Default Filesystem:** `ext4`
-- **Init System:** `systemd` (Phase 5 approved, scripts ready)
+- **Init System:** `systemd` planned for bootable installs; PRoot sessions use an interactive shell
 - **Package Manager:** `JPM` (`.jpk` v1 engine approved in Phase 6)
 
 ---
@@ -50,7 +50,7 @@ Jinux/
 ├── VERSION
 ├── docs/
 │   ├── architecture/      # System & multi-arch design docs
-│   ├── installation/      # Ubuntu host & ARM64 Termux dev guides
+│   ├── installation/      # Build host, Termux and PRoot guides
 │   ├── development/       # Roadmap & engineering workflow
 │   └── packages/          # JPM specification overview
 ├── build/
