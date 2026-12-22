@@ -3,7 +3,7 @@
 **Jinux** is an independent, minimal, CLI-first Linux distribution built from source using [Linux From Scratch (LFS)](https://www.linuxfromscratch.org/lfs/) methodology, targeting both **x86_64** and **ARM64 (AArch64)** architectures.
 
 - **Version:** `0.1.0-alpha`
-- **Current Phase:** Phase 10 — Testing & Release (`jbuild test`, security audit, QEMU harness, `0.1.0-alpha` release notes & manifest)
+- **Current Phase:** ARM64 bootstrap rootfs integration — source-build workflow added; first successful CI build and PRoot install are pending
 - **Interface:** Command-line / Terminal only (no graphical desktop environment)
 - **Default Filesystem:** `ext4`
 - **Init System:** `systemd` planned for bootable installs; PRoot sessions use an interactive shell
@@ -13,26 +13,26 @@
 
 ## Implementation Status
 
-Jinux is developed incrementally. All 10 phases of repository architecture, scripts, package manager, utilities, recipes, image builders, and test/release tooling are implemented; real off-host compilation and live QEMU booting are explicitly tracked as pending.
+Jinux is developed incrementally. The repository contains architecture documentation, the JPM engine, utilities, package recipes, and test/release tooling. The original LFS compilation pipeline is not complete: the referenced `build/` scripts and source manifests are absent from the current tree. An independent ARM64 bootstrap rootfs workflow has been added using Buildroot as a source-build orchestrator; it still needs a successful CI build and on-device PRoot validation.
 
 | Phase | Milestone | Status |
 | :--- | :--- | :--- |
 | 1 | Project Foundation (structure, docs, arch configs, `jbuild` core, host check, specs, tests) | Implemented |
-| 2 | Cross Toolchain (LFS 12.2 Ch. 5 scripts, source manifest, `jbuild toolchain`, `jbuild clean`) | Approved (Scripts Ready) |
-| 3 | Temporary System (17 LFS 12.2 Ch. 6 cross-build scripts, manifest, `jbuild temp-system`) | Approved (Scripts Ready) |
-| 4 | Jinux Base System (FHS layout, chroot prep/teardown, kernel 6.10.5, Ch. 8 recipes, `jbuild build base|kernel`) | Approved (Scripts Ready) |
-| 5 | System Initialization (`systemd`, `iproute2`, `nftables`, hardened OpenSSH, GRUB UEFI, `jbuild build system`) | Approved (Scripts Ready) |
+| 2 | Cross Toolchain (LFS 12.2 Ch. 5) | Design documented; build scripts/manifests missing |
+| 3 | Temporary System (LFS 12.2 Ch. 6) | Design documented; build scripts/manifests missing |
+| 4 | Jinux Base System (FHS, kernel, core userland) | Design documented; build scripts/manifests missing |
+| 5 | System Initialization (`systemd`, networking, SSH, GRUB) | Configurations documented; not built or boot-tested |
 | 6 | JPM Engine (`.jpk` archive builder, Ed25519 signing/verify, SQLite DB, repo sync, dependency resolver, rollback) | Approved |
 | 7 | Jinux Utilities (`jinfo`, `jsetup`, `jservice`, `jupdate`, `jdoctor`, `jlogs`, `jusers`, `jnetwork`) | Approved |
 | 8 | Software Ecosystem (12 curated base/dev/net/server recipes, validator, strict `.jpk` builder) | Approved |
-| 9 | Bootable Images (GPT UEFI `x86_64`/`aarch64` image scripts, safe CLI installer, `jbuild image`) | Approved (Scripts Ready) |
-| 10 | Testing & Release (`jbuild test`, QEMU harness, security audit, release manifest, `0.1.0-alpha` notes) | Implemented (Pending Off-Host Boot) |
+| 9 | Bootable Images (GPT UEFI `x86_64`/`aarch64`) | Design and installer code present; image build not validated |
+| 10 | Testing & Release (tests, QEMU harness, security audit) | Tooling present; real build and boot remain unverified |
 
 ---
 
 ## Architecture Goals
 
-- **Independent:** Built from verified upstream source tarballs rather than remastering Ubuntu, Debian, or Arch.
+- **Independent:** The runtime rootfs is assembled from upstream source-built packages; it does not inherit an Ubuntu, Debian, Alpine, or Arch rootfs. Buildroot is used only as a bootstrap build system and is not shipped inside Jinux.
 - **Multi-Architecture:** Separate toolchain triples, kernel templates, and bootloader paths for `x86_64` and `aarch64` while sharing orchestration and recipes.
 - **Secure by Default:** Non-root build enforcement, mandatory SHA-256 checksum verification, planned detached cryptographic signatures for `.jpk` packages, compiler hardening flags, and default-deny `nftables` templates.
 - **Reproducible:** `SOURCE_DATE_EPOCH`, `LC_ALL=POSIX`, and explicit target config snapshots (`jbuild-config.json`).
